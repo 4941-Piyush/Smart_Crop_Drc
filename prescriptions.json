@@ -1,0 +1,983 @@
+{
+  "healthy": {
+    "immediate_action": "No action required. Your plant is healthy!",
+    "chemical_treatment": [],
+    "organic_alternatives": [
+      "Continue regular watering schedule",
+      "Apply balanced NPK fertilizer monthly",
+      "Prune dead or damaged leaves periodically"
+    ],
+    "prevention_tips": [
+      "Maintain proper spacing between plants for airflow",
+      "Water at the base, avoid wetting leaves",
+      "Monitor regularly for early signs of disease",
+      "Rotate crops each season"
+    ],
+    "severity_note": {
+      "minimal": "Plant is in excellent condition.",
+      "mild": "Plant looks great — keep up the care!",
+      "moderate": "Healthy now, but watch for stress signs.",
+      "severe": "Reassess — may have been misclassified."
+    }
+  },
+  "alternaria leaf spot": {
+    "immediate_action": "Remove and destroy all infected leaves immediately. Do not compost infected material.",
+    "chemical_treatment": [
+      {"product": "Mancozeb 75% WP", "dosage": "2.5 g/L water", "frequency": "Every 7–10 days, 3–4 applications"},
+      {"product": "Chlorothalonil 75% WP", "dosage": "2 g/L water", "frequency": "Every 10–14 days"},
+      {"product": "Iprodione 50% WP", "dosage": "1.5 g/L water", "frequency": "Every 14 days, max 3 sprays"}
+    ],
+    "organic_alternatives": [
+      "Neem oil spray (5 mL/L water) every 7 days",
+      "Copper-based Bordeaux mixture (1%) fortnightly",
+      "Baking soda solution (5 g/L water + few drops dish soap)"
+    ],
+    "prevention_tips": [
+      "Avoid overhead irrigation; use drip irrigation",
+      "Ensure proper plant spacing for air circulation",
+      "Remove crop debris after harvest",
+      "Use certified disease-free seeds or transplants"
+    ],
+    "severity_note": {
+      "minimal": "Monitor closely; no spray needed yet. Improve airflow.",
+      "mild": "Start with organic neem oil spray immediately.",
+      "moderate": "Apply Mancozeb fungicide on schedule.",
+      "severe": "Combine Mancozeb + Iprodione; consider removing severely infected plants."
+    }
+  },
+  "anthracnose": {
+    "immediate_action": "Prune all infected parts with sterilized shears. Bag and dispose of infected material.",
+    "chemical_treatment": [
+      {"product": "Copper Hydroxide 77% WP", "dosage": "3 g/L water", "frequency": "Every 7 days during wet weather"},
+      {"product": "Azoxystrobin 23% SC", "dosage": "1 mL/L water", "frequency": "Every 14 days, max 4 sprays"},
+      {"product": "Propiconazole 25% EC", "dosage": "1 mL/L water", "frequency": "Every 14 days"}
+    ],
+    "organic_alternatives": [
+      "Neem oil (3%) spray every 7–10 days",
+      "Trichoderma-based biocontrol (follow label)",
+      "Compost tea spray to boost plant immunity"
+    ],
+    "prevention_tips": [
+      "Avoid working with wet plants",
+      "Sterilize pruning tools between plants with 70% alcohol",
+      "Improve drainage around root zone",
+      "Plant resistant varieties where available"
+    ],
+    "severity_note": {
+      "minimal": "Remove affected leaves; apply preventive copper spray.",
+      "mild": "Prune aggressively; begin Azoxystrobin regimen.",
+      "moderate": "Combine copper + Propiconazole treatments.",
+      "severe": "Consider plant removal to prevent spread to neighbors."
+    }
+  },
+  "bacterial blight": {
+    "immediate_action": "Immediately remove infected leaves and stems. Avoid sprinkler irrigation. Quarantine affected plants.",
+    "chemical_treatment": [
+      {"product": "Copper Oxychloride 50% WP", "dosage": "3 g/L water", "frequency": "Every 7–10 days"},
+      {"product": "Streptomycin Sulfate 9% + Tetracycline 1%", "dosage": "0.5 g/L water", "frequency": "Every 7 days, max 3 applications"},
+      {"product": "Kasugamycin 3% SL", "dosage": "2 mL/L water", "frequency": "Every 10 days"}
+    ],
+    "organic_alternatives": [
+      "Copper-based Bordeaux mixture (0.5%) spray",
+      "Garlic extract spray (10 g crushed garlic/L water)",
+      "Bio-control with Bacillus subtilis products"
+    ],
+    "prevention_tips": [
+      "Use drip irrigation exclusively",
+      "Disinfect all tools with bleach solution (10%)",
+      "Avoid excessive nitrogen fertilization",
+      "Choose blight-resistant varieties"
+    ],
+    "severity_note": {
+      "minimal": "Preventive copper sprays; reduce leaf wetness.",
+      "mild": "Apply copper oxychloride; watch for spread.",
+      "moderate": "Combine copper + streptomycin; remove badly infected tissue.",
+      "severe": "Complete removal of infected plants; soil drenching with copper."
+    }
+  },
+  "bacterial spot": {
+    "immediate_action": "Remove visibly spotted leaves. Stop overhead watering immediately. Apply copper spray.",
+    "chemical_treatment": [
+      {"product": "Copper Hydroxide 53.8% DF", "dosage": "2.5 g/L water", "frequency": "Every 5–7 days in humid conditions"},
+      {"product": "Fixed Copper 40% WP", "dosage": "3 g/L water", "frequency": "Every 7 days"},
+      {"product": "Mancozeb + Copper mixture", "dosage": "2+2 g/L water", "frequency": "Every 10 days"}
+    ],
+    "organic_alternatives": [
+      "Hydrogen peroxide spray (3%) diluted 1:4 with water",
+      "Neem oil + copper soap combination",
+      "Bacillus amyloliquefaciens-based biofungicide"
+    ],
+    "prevention_tips": [
+      "Rotate crops every 2–3 years",
+      "Plant in well-drained soil",
+      "Avoid working in fields when foliage is wet",
+      "Source certified disease-free transplants"
+    ],
+    "severity_note": {
+      "minimal": "Copper spray as preventive; check surroundings.",
+      "mild": "Weekly copper hydroxide; improve air circulation.",
+      "moderate": "Intensify spray schedule; remove heavily spotted leaves.",
+      "severe": "Aggressive removal + full copper regimen; replant next season."
+    }
+  },
+  "bacterial wilt": {
+    "immediate_action": "Remove entire wilt-affected plants immediately including roots. Dispose away from field. Do NOT compost.",
+    "chemical_treatment": [
+      {"product": "Copper Sulfate soil drench", "dosage": "2 g/L water", "frequency": "Drench roots weekly"},
+      {"product": "Streptomycin 500 ppm spray", "dosage": "0.5 g/L water", "frequency": "As prophylactic on neighbors"},
+      {"product": "Kasugamycin 3% SL", "dosage": "2 mL/L water", "frequency": "Spray on adjacent plants"}
+    ],
+    "organic_alternatives": [
+      "Solarize soil (plastic cover in summer for 4–6 weeks)",
+      "Trichoderma viride soil application",
+      "Neem cake incorporation into soil (200 g/m²)"
+    ],
+    "prevention_tips": [
+      "Control beetle vectors (striped cucumber beetle) with insecticide",
+      "Rotate with non-host crops for 3+ years",
+      "Grow wilt-resistant cultivars",
+      "Avoid wounds on plant base during cultivation"
+    ],
+    "severity_note": {
+      "minimal": "Inspect nearby plants; monitor insect vectors.",
+      "mild": "Remove affected plants; treat soil and neighbors preventively.",
+      "moderate": "Full removal + soil drench; protect neighbors.",
+      "severe": "Field quarantine; consider full replanting with resistant varieties."
+    }
+  },
+  "black measles": {
+    "immediate_action": "Prune and burn all symptomatic canes. Apply wound sealant (Bordeaux paste) to cut surfaces.",
+    "chemical_treatment": [
+      {"product": "Thiophanate-methyl 70% WP", "dosage": "1.5 g/L water", "frequency": "3 sprays at 14-day intervals"},
+      {"product": "Tebuconazole 25% EC", "dosage": "1 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Bordeaux Mixture (1%)", "dosage": "Ready mix", "frequency": "Dormant season spray"}
+    ],
+    "organic_alternatives": [
+      "Hydrogen peroxide (3%) post-pruning spray on wounds",
+      "Hot water treatment of dormant cuttings (50°C for 30 min)",
+      "Trichoderma-based biocontrol on pruning wounds"
+    ],
+    "prevention_tips": [
+      "Prune only during dry weather",
+      "Apply pruning wound sealant immediately after cutting",
+      "Ensure adequate vine nutrition (K and Mg especially)",
+      "Remove fallen leaves and berries from vine floor"
+    ],
+    "severity_note": {
+      "minimal": "Preventive Bordeaux spray; good pruning hygiene.",
+      "mild": "Prune affected canes; begin Thiophanate-methyl program.",
+      "moderate": "Aggressive pruning + fungicide; check vine nutrition.",
+      "severe": "Consider replanting vine with certified clean stock."
+    }
+  },
+  "black rot": {
+    "immediate_action": "Remove all infected fruit (mummies), leaves, and canes from the field. Spray protective fungicide.",
+    "chemical_treatment": [
+      {"product": "Captan 50% WP", "dosage": "2.5 g/L water", "frequency": "Every 7–10 days from bud break"},
+      {"product": "Myclobutanil 40% WP", "dosage": "0.75 g/L water", "frequency": "Every 10–14 days"},
+      {"product": "Mancozeb 75% WP", "dosage": "2.5 g/L water", "frequency": "Every 10 days"}
+    ],
+    "organic_alternatives": [
+      "Sulfur powder dust (20 g/m²) before rain",
+      "Lime-sulfur spray during dormancy",
+      "Bacillus subtilis biofungicide applications"
+    ],
+    "prevention_tips": [
+      "Remove all mummified fruit from vine and ground",
+      "Ensure good canopy air circulation through pruning",
+      "Begin spray program at early bud break",
+      "Avoid excessive water on foliage"
+    ],
+    "severity_note": {
+      "minimal": "Sanitation + preventive Mancozeb spray.",
+      "mild": "Captan on 7-day schedule through fruit set.",
+      "moderate": "Captan + Myclobutanil alternation; heavy pruning.",
+      "severe": "Complete fruit removal; intensive fungicide program."
+    }
+  },
+  "blast": {
+    "immediate_action": "Drain water from paddy field if possible. Apply systemic fungicide immediately.",
+    "chemical_treatment": [
+      {"product": "Tricyclazole 75% WP", "dosage": "0.6 g/L water", "frequency": "At tillering and panicle initiation"},
+      {"product": "Isoprothiolane 40% EC", "dosage": "1.5 mL/L water", "frequency": "Every 10 days"},
+      {"product": "Carbendazim 50% WP", "dosage": "1 g/L water", "frequency": "2 sprays at 10-day interval"}
+    ],
+    "organic_alternatives": [
+      "Pseudomonas fluorescens spray (10 g/L) as biocontrol",
+      "Silicon foliar spray to strengthen cell walls",
+      "Seed treatment with Trichoderma (4 g/kg seed)"
+    ],
+    "prevention_tips": [
+      "Use blast-resistant rice varieties",
+      "Avoid excess nitrogen fertilizer",
+      "Maintain proper water depth in paddy",
+      "Remove infected stubble after harvest"
+    ],
+    "severity_note": {
+      "minimal": "Prophylactic spray; adjust nitrogen input.",
+      "mild": "Tricyclazole at early stage; drain field.",
+      "moderate": "Combine Tricyclazole + Isoprothiolane; reduce N.",
+      "severe": "Emergency spray + field drainage; assess crop loss."
+    }
+  },
+  "brown spot": {
+    "immediate_action": "Apply potassium and balanced fertilizer immediately. Add preventive fungicide spray.",
+    "chemical_treatment": [
+      {"product": "Mancozeb 75% WP", "dosage": "2.5 g/L water", "frequency": "Every 10–14 days"},
+      {"product": "Zineb 75% WP", "dosage": "2 g/L water", "frequency": "Every 14 days"},
+      {"product": "Iprodione 50% WP", "dosage": "1.5 g/L water", "frequency": "Every 14 days"}
+    ],
+    "organic_alternatives": [
+      "Compost tea foliar spray weekly",
+      "Neem cake soil incorporation (200 g/m²)",
+      "Seaweed extract foliar application"
+    ],
+    "prevention_tips": [
+      "Improve soil fertility — add potassium and silica",
+      "Avoid water stress and waterlogging",
+      "Use balanced fertilizer not heavy in nitrogen",
+      "Treat seeds with Thiram 2.5 g/kg before planting"
+    ],
+    "severity_note": {
+      "minimal": "Soil amendment + preventive Mancozeb.",
+      "mild": "Correct nutrient deficiencies; apply Zineb.",
+      "moderate": "Mancozeb on schedule + soil potassium boost.",
+      "severe": "Combine fungicide + complete nutrition correction."
+    }
+  },
+  "brown streak disease": {
+    "immediate_action": "Remove and burn infected plants. Do NOT propagate from infected stock. Control whiteflies immediately.",
+    "chemical_treatment": [
+      {"product": "Imidacloprid 17.8% SL (whitefly control)", "dosage": "0.5 mL/L water", "frequency": "Every 10–14 days"},
+      {"product": "Thiamethoxam 25% WG", "dosage": "0.3 g/L water", "frequency": "Every 14 days"},
+      {"product": "Lambda-cyhalothrin 5% EC", "dosage": "1 mL/L water", "frequency": "Alternate with above"}
+    ],
+    "organic_alternatives": [
+      "Yellow sticky traps for whitefly monitoring and control",
+      "Reflective silver mulch to repel insects",
+      "Neem oil spray (5 mL/L) to deter whiteflies"
+    ],
+    "prevention_tips": [
+      "Use only certified virus-free cassava cuttings",
+      "Plant resistant/tolerant cassava varieties",
+      "Roguing — remove infected plants weekly",
+      "Maintain field hygiene and remove weeds"
+    ],
+    "severity_note": {
+      "minimal": "Scout for whiteflies; use resistant varieties next season.",
+      "mild": "Rogue infected plants; begin whitefly control.",
+      "moderate": "Aggressive roguing + insecticide for vector control.",
+      "severe": "Complete field replanting with certified clean material."
+    }
+  },
+  "citrus greening": {
+    "immediate_action": "Mark infected trees. Apply systemic insecticide for psyllid control immediately.",
+    "chemical_treatment": [
+      {"product": "Imidacloprid 200 SL (soil drench)", "dosage": "1 mL/L water per tree", "frequency": "Every 3–4 months"},
+      {"product": "Dimethoate 30% EC (foliar)", "dosage": "2 mL/L water", "frequency": "Every 3 weeks for psyllid"},
+      {"product": "Oxytetracycline (antibiotic trunk injection)", "dosage": "Per label", "frequency": "Twice yearly"}
+    ],
+    "organic_alternatives": [
+      "Release parasitic wasp Tamarixia radiata (biocontrol)",
+      "Neem oil spray (5 mL/L) for psyllid adults",
+      "Reflective mulch to deter psyllid landing"
+    ],
+    "prevention_tips": [
+      "Inspect all new nursery stock for psyllids before planting",
+      "Establish insect exclusion nets in nurseries",
+      "Remove and destroy severely infected trees",
+      "Coordinate area-wide psyllid control with neighbors"
+    ],
+    "severity_note": {
+      "minimal": "Scout for psyllids; baseline insecticide program.",
+      "mild": "Imidacloprid soil drench + foliar spray.",
+      "moderate": "Combine treatments; consider antibiotic injection.",
+      "severe": "Tree removal; replant with certified budwood on tolerant rootstock."
+    }
+  },
+  "common rust": {
+    "immediate_action": "Apply fungicide immediately. Avoid overhead irrigation to reduce humidity.",
+    "chemical_treatment": [
+      {"product": "Propiconazole 25% EC", "dosage": "1 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Azoxystrobin 23% SC", "dosage": "1 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Mancozeb 75% WP", "dosage": "2.5 g/L water", "frequency": "Every 10 days (protectant)"}
+    ],
+    "organic_alternatives": [
+      "Sulfur 80% WG spray (3 g/L water)",
+      "Baking soda (8 g/L) + lightweight horticultural oil (3 mL/L)",
+      "Remove badly infected lower leaves to reduce inoculum"
+    ],
+    "prevention_tips": [
+      "Plant rust-resistant corn hybrids",
+      "Time planting to avoid peak humidity periods",
+      "Ensure balanced potassium fertilization",
+      "Monitor at weekly intervals from seedling stage"
+    ],
+    "severity_note": {
+      "minimal": "Monitor; apply sulfur spray if spreading.",
+      "mild": "Propiconazole at first pustule stage.",
+      "moderate": "Systemic fungicide + remove lower infected leaves.",
+      "severe": "Emergency fungicide; evaluate crop loss; harvest early if needed."
+    }
+  },
+  "downy mildew": {
+    "immediate_action": "Reduce irrigation immediately. Apply preventive/curative fungicide. Increase airflow.",
+    "chemical_treatment": [
+      {"product": "Metalaxyl + Mancozeb 72% WP", "dosage": "2.5 g/L water", "frequency": "Every 10 days"},
+      {"product": "Cymoxanil + Mancozeb 60% WP", "dosage": "3 g/L water", "frequency": "Every 7–10 days"},
+      {"product": "Fosetyl-Al 80% WP", "dosage": "3 g/L water", "frequency": "Every 14 days"}
+    ],
+    "organic_alternatives": [
+      "Copper Bordeaux mixture (0.5–1%) spray",
+      "Potassium bicarbonate (10 g/L) spray",
+      "Compost tea applications to strengthen immunity"
+    ],
+    "prevention_tips": [
+      "Space plants adequately (do not overcrowd)",
+      "Water in the early morning so leaves dry quickly",
+      "Avoid cool, wet conditions for vulnerable crops",
+      "Use resistant varieties and clean seed"
+    ],
+    "severity_note": {
+      "minimal": "Reduce humidity; copper preventive spray.",
+      "mild": "Apply Metalaxyl-Mancozeb on 10-day schedule.",
+      "moderate": "Intensify spray frequency; thin canopy if overcrowded.",
+      "severe": "Emergency Cymoxanil application; remove worst-affected plants."
+    }
+  },
+  "early blight": {
+    "immediate_action": "Remove lower infected leaves. Apply protectant fungicide before rain events.",
+    "chemical_treatment": [
+      {"product": "Chlorothalonil 75% WP", "dosage": "2 g/L water", "frequency": "Every 7–10 days"},
+      {"product": "Mancozeb 75% WP", "dosage": "2.5 g/L water", "frequency": "Every 10 days"},
+      {"product": "Azoxystrobin 23% SC", "dosage": "1 mL/L water", "frequency": "Every 14 days (systemic)"}
+    ],
+    "organic_alternatives": [
+      "Neem oil (5 mL/L) spray every 7 days",
+      "Copper soap spray (1%) weekly",
+      "Remove mulch from around plants in infected fields"
+    ],
+    "prevention_tips": [
+      "Rotate tomatoes/potatoes with non-solanaceous crops",
+      "Stake plants to keep foliage off ground",
+      "Mulch to prevent soil-splash onto leaves",
+      "Remove and destroy all plant debris at season end"
+    ],
+    "severity_note": {
+      "minimal": "Remove bottom leaves; preventive Chlorothalonil.",
+      "mild": "Begin 7-day Mancozeb program; remove infected foliage.",
+      "moderate": "Combine protectant + systemic fungicide alternation.",
+      "severe": "Aggressive defoliation + emergency Azoxystrobin application."
+    }
+  },
+  "gray leaf spot": {
+    "immediate_action": "Apply systemic fungicide immediately. Remove lower infected leaves.",
+    "chemical_treatment": [
+      {"product": "Propiconazole 25% EC", "dosage": "1 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Pyraclostrobin 23.6% EC", "dosage": "0.8 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Trifloxystrobin + Propiconazole", "dosage": "Per label", "frequency": "Every 14 days"}
+    ],
+    "organic_alternatives": [
+      "Potassium bicarbonate spray (10 g/L water)",
+      "Trichoderma harzianum foliar application",
+      "Ensure balanced silicon and potassium nutrition"
+    ],
+    "prevention_tips": [
+      "Plant gray leaf spot-tolerant hybrids",
+      "Reduce irrigation frequency",
+      "Avoid late planting in high-risk areas",
+      "Maintain crop residue management (till under)"
+    ],
+    "severity_note": {
+      "minimal": "Monitor; Propiconazole at first sign of spread.",
+      "mild": "Begin Pyraclostrobin program; improve drainage.",
+      "moderate": "Systemic fungicide combination; reduce irrigation.",
+      "severe": "Emergency systemic application; assess yield impact."
+    }
+  },
+  "gray spot": {
+    "immediate_action": "Apply fungicide spray. Remove and bag infected leaves. Improve plant spacing.",
+    "chemical_treatment": [
+      {"product": "Mancozeb 75% WP", "dosage": "2.5 g/L water", "frequency": "Every 10 days"},
+      {"product": "Copper Oxychloride 50% WP", "dosage": "3 g/L water", "frequency": "Every 10 days"},
+      {"product": "Carbendazim 50% WP", "dosage": "1 g/L water", "frequency": "Every 14 days"}
+    ],
+    "organic_alternatives": [
+      "Neem oil + garlic extract combination spray",
+      "Compost tea weekly foliar application",
+      "Remove and destroy infected leaves promptly"
+    ],
+    "prevention_tips": [
+      "Ensure adequate spacing for airflow",
+      "Avoid waterlogged soil conditions",
+      "Use pathogen-free transplants",
+      "Balanced fertilization — avoid excess nitrogen"
+    ],
+    "severity_note": {
+      "minimal": "Improve spacing; preventive copper spray.",
+      "mild": "Mancozeb every 10 days; remove spotted leaves.",
+      "moderate": "Combined copper + carbendazim regimen.",
+      "severe": "Aggressive fungicide + remove heavily affected plants."
+    }
+  },
+  "green mottle": {
+    "immediate_action": "Isolate infected plants. Control aphid and whitefly populations immediately.",
+    "chemical_treatment": [
+      {"product": "Imidacloprid 17.8% SL (insecticide for vectors)", "dosage": "0.5 mL/L water", "frequency": "Every 10 days"},
+      {"product": "Acetamiprid 20% SP", "dosage": "0.5 g/L water", "frequency": "Every 12 days"},
+      {"product": "Mineral oil (2%) for aphids", "dosage": "20 mL/L water", "frequency": "Weekly"}
+    ],
+    "organic_alternatives": [
+      "Yellow sticky traps around greenhouse/field",
+      "Reflective silver mulch film",
+      "Neem oil spray (5 mL/L) weekly",
+      "Introduce Aphidius parasitic wasps for biocontrol"
+    ],
+    "prevention_tips": [
+      "Use virus-free certified planting material",
+      "Screen greenhouses with insect-proof nets",
+      "Rogue out infected plants early in season",
+      "Disinfect all tools and equipment"
+    ],
+    "severity_note": {
+      "minimal": "Begin sticky traps; monitor vector population.",
+      "mild": "Apply insecticide; isolate infected plants.",
+      "moderate": "Aggressive vector control; remove infected plants.",
+      "severe": "Complete removal of infected material; replant with clean stock."
+    }
+  },
+  "late blight": {
+    "immediate_action": "URGENT — Apply systemic fungicide IMMEDIATELY. This disease spreads rapidly. Remove and burn infected tissue.",
+    "chemical_treatment": [
+      {"product": "Metalaxyl-M + Mancozeb 68% WG", "dosage": "2.5 g/L water", "frequency": "Every 5–7 days"},
+      {"product": "Cymoxanil + Famoxadone 30.45% SC", "dosage": "1 mL/L water", "frequency": "Every 7 days"},
+      {"product": "Dimethomorph + Mancozeb 50% WP", "dosage": "3 g/L water", "frequency": "Alternated every 7 days"}
+    ],
+    "organic_alternatives": [
+      "Copper Bordeaux mixture (1%) spray every 5 days",
+      "Biofungicide with Bacillus amyloliquefaciens",
+      "Remove and destroy infected plants in sealed bags"
+    ],
+    "prevention_tips": [
+      "Never plant potato/tomato after diseased crop",
+      "Use certified disease-free seed/transplants",
+      "Begin preventive sprays before disease pressure",
+      "Hill potatoes to protect tubers from spores"
+    ],
+    "severity_note": {
+      "minimal": "Emergency preventive application; monitor daily.",
+      "mild": "Metalaxyl-Mancozeb on 7-day schedule NOW.",
+      "moderate": "Intensive spray every 5–7 days; remove worst plants.",
+      "severe": "Consider destroying crop to prevent neighbor spread."
+    }
+  },
+  "leaf blight": {
+    "immediate_action": "Remove and destroy visibly blighted tissue. Apply copper-based bactericide or fungicide immediately.",
+    "chemical_treatment": [
+      {"product": "Copper Oxychloride 50% WP", "dosage": "3 g/L water", "frequency": "Every 7–10 days"},
+      {"product": "Validamycin 3% L", "dosage": "2 mL/L water", "frequency": "Every 10 days"},
+      {"product": "Hexaconazole 5% SC", "dosage": "2 mL/L water", "frequency": "Every 14 days"}
+    ],
+    "organic_alternatives": [
+      "Trichoderma viride foliar spray",
+      "Neem oil (3 mL/L) weekly applications",
+      "Copper soap solution weekly"
+    ],
+    "prevention_tips": [
+      "Avoid overcrowding and maintain air circulation",
+      "Water at soil level to keep foliage dry",
+      "Remove crop debris after harvest",
+      "Rotate crops annually"
+    ],
+    "severity_note": {
+      "minimal": "Copper spray preventively; remove spotted leaves.",
+      "mild": "Weekly copper oxychloride; reduce humidity.",
+      "moderate": "Combine copper + Validamycin; thin canopy.",
+      "severe": "Aggressive spray + remove heavily infected plants."
+    }
+  },
+  "leaf curl": {
+    "immediate_action": "Control whitefly population immediately with insecticide. Remove and destroy badly curled leaves.",
+    "chemical_treatment": [
+      {"product": "Imidacloprid 17.8% SL", "dosage": "0.5 mL/L water", "frequency": "Every 7–10 days"},
+      {"product": "Thiamethoxam 25% WG", "dosage": "0.2 g/L water", "frequency": "Alternate with above"},
+      {"product": "Spiromesifen 22.9% SC", "dosage": "1 mL/L water", "frequency": "Every 14 days (whitefly eggs)"}
+    ],
+    "organic_alternatives": [
+      "Yellow sticky traps (2–4 per 100 m²)",
+      "Reflective silver polyethylene mulch",
+      "Neem oil (5 mL/L) spray every 5–7 days",
+      "Introduce Encarsia formosa parasitic wasp"
+    ],
+    "prevention_tips": [
+      "Use TYLCV/TLCV-resistant tomato varieties",
+      "Install insect-proof nets in nurseries",
+      "Eliminate weeds that harbor whiteflies",
+      "Avoid late planting in peak whitefly season"
+    ],
+    "severity_note": {
+      "minimal": "Begin sticky traps + neem oil immediately.",
+      "mild": "Imidacloprid spray; remove most curled leaves.",
+      "moderate": "Rotation of insecticides to avoid resistance.",
+      "severe": "Heavy roguing + intensive whitefly management."
+    }
+  },
+  "leaf mold": {
+    "immediate_action": "Reduce greenhouse humidity immediately. Increase ventilation. Apply fungicide.",
+    "chemical_treatment": [
+      {"product": "Chlorothalonil 75% WP", "dosage": "2 g/L water", "frequency": "Every 7 days"},
+      {"product": "Copper Hydroxide 77% WP", "dosage": "3 g/L water", "frequency": "Every 10 days"},
+      {"product": "Difenoconazole 25% EC", "dosage": "0.5 mL/L water", "frequency": "Every 14 days"}
+    ],
+    "organic_alternatives": [
+      "Potassium bicarbonate (10 g/L) spray",
+      "Open greenhouse vents and increase air movement",
+      "Reduce night irrigation to lower humidity"
+    ],
+    "prevention_tips": [
+      "Maintain relative humidity below 85%",
+      "Space plants to allow airflow between rows",
+      "Use resistant tomato varieties (Cf genes)",
+      "Remove infected lower leaves as plants grow"
+    ],
+    "severity_note": {
+      "minimal": "Increase ventilation; reduce watering frequency.",
+      "mild": "Chlorothalonil on 7-day schedule; remove moldy leaves.",
+      "moderate": "Combine protectant + systemic fungicide.",
+      "severe": "Defoliate severely; intensive fungicide program."
+    }
+  },
+  "leaf scorch": {
+    "immediate_action": "Ensure adequate moisture. Remove scorched leaves. Apply copper bactericide if bacterial origin.",
+    "chemical_treatment": [
+      {"product": "Copper Hydroxide 53.8%", "dosage": "2.5 g/L water", "frequency": "Every 10 days if bacterial"},
+      {"product": "Potassium fertilizer (KNO₃)", "dosage": "5 g/L water foliar", "frequency": "Weekly to restore vigor"},
+      {"product": "Oxytetracycline (if bacterial)", "dosage": "Per label", "frequency": "Every 14 days"}
+    ],
+    "organic_alternatives": [
+      "Seaweed extract foliar spray to boost immunity",
+      "Compost tea weekly to stimulate roots",
+      "Shade cloth (30%) during extreme heat periods"
+    ],
+    "prevention_tips": [
+      "Ensure consistent irrigation — avoid drought stress",
+      "Mulch around root zone to retain soil moisture",
+      "Avoid excess nitrogen that makes tissue vulnerable",
+      "Plant in locations with afternoon shade in hot climates"
+    ],
+    "severity_note": {
+      "minimal": "Correct irrigation; potassium foliar spray.",
+      "mild": "Copper bactericide + potassium supplementation.",
+      "moderate": "Irrigation correction + fungicide/bactericide.",
+      "severe": "Major remediation of root-zone + intensive care."
+    }
+  },
+  "leafroll virus": {
+    "immediate_action": "Control aphid population immediately — they are the primary vector. Remove infected plants.",
+    "chemical_treatment": [
+      {"product": "Pirimicarb 50% WG (aphid-specific)", "dosage": "0.5 g/L water", "frequency": "Every 7 days"},
+      {"product": "Flonicamid 50% WG", "dosage": "0.4 g/L water", "frequency": "Every 10 days"},
+      {"product": "Mineral oil spray", "dosage": "20 mL/L water", "frequency": "Weekly to block aphid feeding"}
+    ],
+    "organic_alternatives": [
+      "Introduce Aphidius colemani parasitic wasps",
+      "Yellow sticky traps throughout field",
+      "Insecticidal soap spray for direct aphid kill",
+      "Aluminum foil mulch (repels aphids)"
+    ],
+    "prevention_tips": [
+      "Use only certified virus-tested seed potatoes",
+      "Early planting to escape peak aphid periods",
+      "Rogue out infected plants as soon as detected",
+      "Harvest early to avoid virus buildup"
+    ],
+    "severity_note": {
+      "minimal": "Aphid trapping + monitoring; early intervention.",
+      "mild": "Aphicide spray; rogue most infected plants.",
+      "moderate": "Intensive aphid control + aggressive roguing.",
+      "severe": "Complete field roguing; use clean seed for next season."
+    }
+  },
+  "mosaic disease": {
+    "immediate_action": "Remove and destroy infected cassava plants. Control whitefly vectors with insecticide.",
+    "chemical_treatment": [
+      {"product": "Imidacloprid 70% WS (seed treatment/drench)", "dosage": "0.7 g/kg cutting", "frequency": "At planting"},
+      {"product": "Thiamethoxam 25% WG spray", "dosage": "0.3 g/L water", "frequency": "Every 14 days"},
+      {"product": "Lambda-cyhalothrin 5% EC", "dosage": "1 mL/L water", "frequency": "Alternate insecticide"}
+    ],
+    "organic_alternatives": [
+      "Yellow sticky cards for whitefly monitoring",
+      "Neem oil spray (5 mL/L) to repel whiteflies",
+      "Reflective silver mulch on planting rows"
+    ],
+    "prevention_tips": [
+      "Plant certified mosaic-free cassava cuttings",
+      "Use resistant varieties (TME series, NASE 14, etc.)",
+      "Rogue infected plants every 2 weeks",
+      "Minimize cuttings from symptomatic plants"
+    ],
+    "severity_note": {
+      "minimal": "Scout and rogue; begin whitefly control.",
+      "mild": "Aggressive roguing + insecticide program.",
+      "moderate": "Complete field inspection every week; intensive control.",
+      "severe": "Full replanting with resistant certified varieties."
+    }
+  },
+  "mosaic virus": {
+    "immediate_action": "Remove infected plants. Disinfect tools. Control vector insects (aphids/whiteflies).",
+    "chemical_treatment": [
+      {"product": "Imidacloprid 17.8% SL", "dosage": "0.5 mL/L water", "frequency": "Every 10 days"},
+      {"product": "Acetamiprid 20% SP", "dosage": "0.4 g/L water", "frequency": "Every 12 days"},
+      {"product": "Spirotetramat 15% OD", "dosage": "1.5 mL/L water", "frequency": "Every 14 days"}
+    ],
+    "organic_alternatives": [
+      "Pyrethrin-based insecticide spray",
+      "Yellow and blue sticky traps for monitoring",
+      "Beneficial insects: Aphidius, Encarsia, Chrysoperla"
+    ],
+    "prevention_tips": [
+      "Source virus-indexed planting material",
+      "Use insect-proof screens in nurseries",
+      "Early detection and roguing is critical",
+      "Avoid planting vulnerable crops near reservoirs"
+    ],
+    "severity_note": {
+      "minimal": "Trapping + monitoring; prepare intervention.",
+      "mild": "Vector control + isolate infected plants.",
+      "moderate": "Roguing + intensive vector management.",
+      "severe": "Full plant removal; replant with indexed material."
+    }
+  },
+  "nematode": {
+    "immediate_action": "Cease irrigation temporarily. Apply nematicide immediately. Consider soil solarization.",
+    "chemical_treatment": [
+      {"product": "Carbofuran 3% GR (soil)", "dosage": "1 kg/100 m²", "frequency": "At planting + 30 days later"},
+      {"product": "Oxamyl 24% SL (drench)", "dosage": "2 mL/L water", "frequency": "Every 30 days"},
+      {"product": "Fluopyram 40% SC (nematicide)", "dosage": "0.75 mL/L drench", "frequency": "Once at planting"}
+    ],
+    "organic_alternatives": [
+      "Paecilomyces lilacinus (Bionematon) soil application",
+      "Neem cake (250 g/m²) incorporated into soil",
+      "Marigold (Tagetes) intercropping as biofumigant",
+      "Soil solarization for 4–6 weeks (clear plastic coverage)"
+    ],
+    "prevention_tips": [
+      "Rotate with resistant crops (marigold, Brassica)",
+      "Use nematode-resistant rootstocks where available",
+      "Never replant in heavily infested soil without treatment",
+      "Avoid moving soil from infested areas"
+    ],
+    "severity_note": {
+      "minimal": "Neem cake + Paecilomyces; monitor root galling.",
+      "mild": "Soil drench with oxamyl; crop rotation next season.",
+      "moderate": "Chemical nematicide + biocontrol combination.",
+      "severe": "Soil solarization + full nematicide treatment before replanting."
+    }
+  },
+  "northern leaf blight": {
+    "immediate_action": "Apply systemic fungicide immediately. Destroy crop residues after harvest.",
+    "chemical_treatment": [
+      {"product": "Azoxystrobin 23% SC", "dosage": "1 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Propiconazole 25% EC", "dosage": "1 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Pyraclostrobin + Metconazole", "dosage": "Per label", "frequency": "At early lesion stage"}
+    ],
+    "organic_alternatives": [
+      "Bacillus subtilis-based biofungicide spray",
+      "Copper-based preventive spray before rain",
+      "Remove and plow under infected residue"
+    ],
+    "prevention_tips": [
+      "Plant NLB-resistant corn hybrids",
+      "Rotate with non-grass crops for 1–2 seasons",
+      "Plow residue under after harvest",
+      "Apply nitrogen in split doses, not all at once"
+    ],
+    "severity_note": {
+      "minimal": "Propiconazole at early lesion stage.",
+      "mild": "Azoxystrobin on 14-day schedule.",
+      "moderate": "Combine systemic + protectant fungicides.",
+      "severe": "Emergency application; assess premature harvest need."
+    }
+  },
+  "pests": {
+    "immediate_action": "Identify the pest type. Apply appropriate insecticide. Inspect undersides of leaves thoroughly.",
+    "chemical_treatment": [
+      {"product": "Lambda-cyhalothrin 5% EC (chewing pests)", "dosage": "1 mL/L water", "frequency": "Every 7–10 days"},
+      {"product": "Spinosad 45% SC (caterpillars)", "dosage": "0.4 mL/L water", "frequency": "Every 7 days"},
+      {"product": "Emamectin benzoate 5% SG", "dosage": "0.4 g/L water", "frequency": "Every 10 days"}
+    ],
+    "organic_alternatives": [
+      "BT (Bacillus thuringiensis) for caterpillars",
+      "Pyrethrin-based spray for general insects",
+      "Release Chrysoperla carnea (lacewing) for biocontrol",
+      "Hand-pick large pests (caterpillars, beetles)"
+    ],
+    "prevention_tips": [
+      "Implement IPM — regular scouting to detect early",
+      "Use pheromone traps for moth monitoring",
+      "Install bird perches to attract insectivorous birds",
+      "Rotate insecticide classes to prevent resistance"
+    ],
+    "severity_note": {
+      "minimal": "Hand removal + BT spray; set pheromone traps.",
+      "mild": "Pyrethrin or spinosad; remove visible pests.",
+      "moderate": "Lambda-cyhalothrin; full plant inspection.",
+      "severe": "Systemic insecticide + biocontrol combination."
+    }
+  },
+  "phytophthora": {
+    "immediate_action": "Improve soil drainage URGENTLY. Apply Metalaxyl/Fosetyl-Al. Avoid overwatering completely.",
+    "chemical_treatment": [
+      {"product": "Metalaxyl-M 4% GR (soil)", "dosage": "5 g/plant", "frequency": "Every 30–45 days"},
+      {"product": "Fosetyl-Al 80% WP (drench)", "dosage": "3 g/L water", "frequency": "Every 14 days"},
+      {"product": "Dimethomorph + Mancozeb", "dosage": "3 g/L water", "frequency": "Every 10 days"}
+    ],
+    "organic_alternatives": [
+      "Trichoderma harzianum root drench",
+      "Cinnamon bark extract soil drench (antifungal)",
+      "Improve drainage with organic matter addition"
+    ],
+    "prevention_tips": [
+      "Never plant in poorly drained, waterlogged soil",
+      "Avoid wounding plant crown or roots during cultivation",
+      "Use raised beds to keep crowns dry",
+      "Purchase only certified disease-free planting material"
+    ],
+    "severity_note": {
+      "minimal": "Drainage improvement; preventive Metalaxyl.",
+      "mild": "Fosetyl-Al drench; stop overwatering immediately.",
+      "moderate": "Systemic + protectant fungicide; expose crown to dry.",
+      "severe": "Consider removing plant; full soil treatment before replanting."
+    }
+  },
+  "powdery mildew": {
+    "immediate_action": "Apply fungicide immediately. Reduce humidity. Remove white-coated leaves.",
+    "chemical_treatment": [
+      {"product": "Sulfur 80% WG", "dosage": "3 g/L water", "frequency": "Every 7 days"},
+      {"product": "Tebuconazole 25% EC", "dosage": "1 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Myclobutanil 10% WP", "dosage": "1 g/L water", "frequency": "Every 10–14 days"}
+    ],
+    "organic_alternatives": [
+      "Baking soda (8 g/L) + horticultural oil (3 mL/L) spray",
+      "Potassium bicarbonate (10 g/L) weekly",
+      "Diluted milk spray (1 part milk + 9 parts water)",
+      "Neem oil (5 mL/L) every 5–7 days"
+    ],
+    "prevention_tips": [
+      "Plant in sunny locations with good air movement",
+      "Avoid dense planting and excess nitrogen",
+      "Water at base of plants — keep foliage dry",
+      "Choose resistant varieties where available"
+    ],
+    "severity_note": {
+      "minimal": "Baking soda or potassium bicarbonate spray.",
+      "mild": "Sulfur WG on 7-day schedule.",
+      "moderate": "Systemic tebuconazole + sulfur alternation.",
+      "severe": "Combine systemic + remove worst foliage; ensure airflow."
+    }
+  },
+  "red spider mite": {
+    "immediate_action": "Apply miticide immediately. Increase humidity (mites hate moist conditions). Spray leaf undersides.",
+    "chemical_treatment": [
+      {"product": "Abamectin 1.8% EC", "dosage": "0.5 mL/L water", "frequency": "Every 7–10 days"},
+      {"product": "Bifenazate 24% SC", "dosage": "1 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Spiromesifen 22.9% SC", "dosage": "1 mL/L water", "frequency": "Every 14 days (eggs+adults)"}
+    ],
+    "organic_alternatives": [
+      "Neem oil (5 mL/L) spray every 5 days — focus on leaf undersides",
+      "Insecticidal soap (5 mL/L) weekly",
+      "Release Phytoseiulus persimilis predatory mites (biocontrol)",
+      "Water spray (forceful) from below to dislodge mites"
+    ],
+    "prevention_tips": [
+      "Maintain adequate humidity (spider mites prefer dry)",
+      "Avoid excess nitrogen fertilization (lush growth attracts)",
+      "Inspect plants from undersides weekly",
+      "Rotate miticide classes to prevent resistance"
+    ],
+    "severity_note": {
+      "minimal": "Forceful water spray + neem oil; release predators.",
+      "mild": "Abamectin on 7-day schedule; focus undersides.",
+      "moderate": "Miticide rotation + predatory mite release.",
+      "severe": "Emergency miticide; remove heavily webbed leaves."
+    }
+  },
+  "rust": {
+    "immediate_action": "Remove and destroy heavily rusted leaves. Apply fungicide before conditions worsen.",
+    "chemical_treatment": [
+      {"product": "Tebuconazole 25% EC", "dosage": "1 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Propiconazole 25% EC", "dosage": "1 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Mancozeb 75% WP (protectant)", "dosage": "2.5 g/L water", "frequency": "Every 10 days"}
+    ],
+    "organic_alternatives": [
+      "Sulfur 80% WG spray (3 g/L water) — do not apply in hot >30°C weather",
+      "Copper Bordeaux mixture (0.5%) fortnightly",
+      "Remove and burn all infected leaves promptly"
+    ],
+    "prevention_tips": [
+      "Plant rust-resistant varieties",
+      "Avoid evening irrigation (wet overnight foliage)",
+      "Maintain proper potassium nutrition",
+      "Remove perennial weeds that harbor rust spores"
+    ],
+    "severity_note": {
+      "minimal": "Remove pustule-bearing leaves; preventive sulfur.",
+      "mild": "Tebuconazole on 14-day schedule.",
+      "moderate": "Systemic fungicide + protectant alternation.",
+      "severe": "Remove all infected leaves; intensive spray program."
+    }
+  },
+  "scab": {
+    "immediate_action": "Remove infected fruit and leaves. Apply captan or mancozeb spray immediately.",
+    "chemical_treatment": [
+      {"product": "Captan 50% WP", "dosage": "2.5 g/L water", "frequency": "Every 7–10 days (especially after rain)"},
+      {"product": "Mancozeb 75% WP", "dosage": "2.5 g/L water", "frequency": "Every 10 days"},
+      {"product": "Difenoconazole 25% EC", "dosage": "0.5 mL/L water", "frequency": "Every 14 days (systemic)"}
+    ],
+    "organic_alternatives": [
+      "Copper Bordeaux mixture (0.5–1%) spray",
+      "Sulfur 80% WG (3 g/L) spray",
+      "Kaolin clay spray as physical barrier",
+      "Remove fallen leaves to reduce inoculum"
+    ],
+    "prevention_tips": [
+      "Choose scab-resistant apple/potato varieties",
+      "Begin spray program at green-tip stage in spring",
+      "Rake and destroy all fallen leaves in autumn",
+      "Prune for open canopy to reduce humidity"
+    ],
+    "severity_note": {
+      "minimal": "Sanitation + Mancozeb at petal fall.",
+      "mild": "Captan on 7-day schedule through early season.",
+      "moderate": "Captan + Difenoconazole alternation.",
+      "severe": "Full season spray program + heavy pruning next winter."
+    }
+  },
+  "septoria leaf spot": {
+    "immediate_action": "Remove lower infected leaves immediately. Apply chlorothalonil or mancozeb spray.",
+    "chemical_treatment": [
+      {"product": "Chlorothalonil 75% WP", "dosage": "2 g/L water", "frequency": "Every 7–10 days"},
+      {"product": "Mancozeb 75% WP", "dosage": "2.5 g/L water", "frequency": "Every 10 days"},
+      {"product": "Azoxystrobin 23% SC", "dosage": "1 mL/L water", "frequency": "Every 14 days (systemic)"}
+    ],
+    "organic_alternatives": [
+      "Copper-based spray every 7 days",
+      "Bacillus subtilis-based product weekly",
+      "Neem oil (5 mL/L) + baking soda (5 g/L) combined"
+    ],
+    "prevention_tips": [
+      "Rotate tomato crops — avoid growing in same spot 2 years running",
+      "Mulch around plants to prevent soil splash",
+      "Remove and destroy infected plant debris",
+      "Water at soil level; avoid splashing"
+    ],
+    "severity_note": {
+      "minimal": "Remove bottom leaves; preventive Chlorothalonil.",
+      "mild": "Weekly Mancozeb; aggressive leaf removal.",
+      "moderate": "Combine protectant + systemic fungicide.",
+      "severe": "Heavy defoliation + intensive spray program."
+    }
+  },
+  "slug sawfly": {
+    "immediate_action": "Hand-pick and destroy larvae immediately. Apply insecticide spray to leaf surfaces.",
+    "chemical_treatment": [
+      {"product": "Carbaryl 50% WP", "dosage": "2 g/L water", "frequency": "Every 7–10 days"},
+      {"product": "Spinosad 45% SC", "dosage": "0.4 mL/L water", "frequency": "Every 7 days"},
+      {"product": "Pyrethrin 5% EC", "dosage": "1 mL/L water", "frequency": "Every 5–7 days"}
+    ],
+    "organic_alternatives": [
+      "Hand-picking and destroying larvae (most effective)",
+      "Kaolin clay spray as physical deterrent",
+      "BT (Bacillus thuringiensis) for leaf-feeding larvae",
+      "Introduce beneficial ichneumon wasps"
+    ],
+    "prevention_tips": [
+      "Monitor from early spring onwards",
+      "Spray before larvae reach late instar stage",
+      "Cultivate soil around trees to expose pupae",
+      "Remove decaying organic matter where adults pupate"
+    ],
+    "severity_note": {
+      "minimal": "Hand-pick + kaolin spray; monitor egg masses.",
+      "mild": "Spinosad spray + hand-pick larger larvae.",
+      "moderate": "Carbaryl on schedule; check all leaf surfaces.",
+      "severe": "Emergency pyrethrin + intensive hand removal."
+    }
+  },
+  "spider mites": {
+    "immediate_action": "Spray leaf undersides forcefully with water or miticide. Increase humidity around plants.",
+    "chemical_treatment": [
+      {"product": "Abamectin 1.8% EC", "dosage": "0.5 mL/L water", "frequency": "Every 7 days"},
+      {"product": "Hexythiazox 10% WP", "dosage": "0.5 g/L water", "frequency": "Every 14 days (ovicide)"},
+      {"product": "Etoxazole 11% SC", "dosage": "0.5 mL/L water", "frequency": "Every 21 days"}
+    ],
+    "organic_alternatives": [
+      "Predatory mite Phytoseiulus persimilis release",
+      "Neem oil (5 mL/L) spray every 5 days",
+      "Insecticidal soap (1%) every 3–5 days",
+      "Rosemary oil spray (2%) as repellant"
+    ],
+    "prevention_tips": [
+      "Keep humidity above 60% — mites thrive in dry conditions",
+      "Avoid water stress in plants",
+      "Inspect weekly from plant undersides",
+      "Rotate miticide chemistry to prevent resistance"
+    ],
+    "severity_note": {
+      "minimal": "Water spray + neem oil; humidity increase.",
+      "mild": "Abamectin on 7-day schedule; focus undersides.",
+      "moderate": "Abamectin + Hexythiazox for egg+adult control.",
+      "severe": "Release predators + systemic miticide; remove webbed leaves."
+    }
+  },
+  "target spot": {
+    "immediate_action": "Apply systemic fungicide. Remove infected and necrotic leaves immediately.",
+    "chemical_treatment": [
+      {"product": "Azoxystrobin 23% SC", "dosage": "1 mL/L water", "frequency": "Every 14 days"},
+      {"product": "Fluxapyroxad + Pyraclostrobin", "dosage": "Per label", "frequency": "Every 14 days"},
+      {"product": "Chlorothalonil 75% WP", "dosage": "2 g/L water", "frequency": "Every 7–10 days (protectant)"}
+    ],
+    "organic_alternatives": [
+      "Copper oxychloride (0.3%) spray every 10 days",
+      "Bacillus subtilis product weekly",
+      "Remove infected debris; improve drainage"
+    ],
+    "prevention_tips": [
+      "Rotate crops — avoid repeated planting of same host",
+      "Ensure balanced fertilization (avoid K deficiency)",
+      "Manage irrigation to keep foliage dry",
+      "Destroy crop debris at season end"
+    ],
+    "severity_note": {
+      "minimal": "Remove affected leaves; preventive Chlorothalonil.",
+      "mild": "Azoxystrobin on 14-day schedule.",
+      "moderate": "Combination fungicide + aggressive leaf removal.",
+      "severe": "Emergency application; reassess crop management."
+    }
+  },
+  "tungro": {
+    "immediate_action": "Apply insecticide for green leafhopper control IMMEDIATELY. Remove and burn infected plants.",
+    "chemical_treatment": [
+      {"product": "Carbofuran 3% GR (soil)", "dosage": "1 kg/100 m²", "frequency": "At transplanting"},
+      {"product": "Chlorpyrifos 20% EC (foliar)", "dosage": "2 mL/L water", "frequency": "Every 7 days during outbreak"},
+      {"product": "Imidacloprid 17.8% SL", "dosage": "0.5 mL/L water", "frequency": "Every 10 days"}
+    ],
+    "organic_alternatives": [
+      "Light trap (1 per hectare) for leafhopper monitoring",
+      "Neem oil spray (5 mL/L) to deter leafhoppers",
+      "Yellow sticky traps in nursery beds"
+    ],
+    "prevention_tips": [
+      "Plant tungro-resistant varieties (TN1, IR36, IR64, BRRI dhan series)",
+      "Synchronize planting to create host-free periods",
+      "Avoid planting near tungro-infected fields",
+      "Early and timely crop establishment"
+    ],
+    "severity_note": {
+      "minimal": "Monitor leafhoppers; preventive insecticide at transplanting.",
+      "mild": "Imidacloprid spray; rogue symptomatic plants.",
+      "moderate": "Intensive leafhopper control + roguing.",
+      "severe": "Field replanting with resistant variety; complete insecticide program."
+    }
+  }
+}

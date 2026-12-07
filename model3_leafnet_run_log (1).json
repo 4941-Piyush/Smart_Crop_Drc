@@ -1,0 +1,1853 @@
+{
+  "run_metadata": {
+    "project": "LeafNet v2",
+    "version": "2.0",
+    "timestamp": "2026-04-02T11:44:05.954833",
+    "python_version": "3.12.12",
+    "platform": "Linux",
+    "packages_installed": [
+      {
+        "package": "albumentations",
+        "status": "success"
+      },
+      {
+        "package": "opencv-python-headless",
+        "status": "success"
+      },
+      {
+        "package": "scikit-learn",
+        "status": "success"
+      },
+      {
+        "package": "matplotlib",
+        "status": "success"
+      },
+      {
+        "package": "pandas",
+        "status": "success"
+      },
+      {
+        "package": "tqdm",
+        "status": "success"
+      },
+      {
+        "package": "timm",
+        "status": "success"
+      }
+    ],
+    "completed_at": "2026-04-02T15:46:00.049488",
+    "model_saved_at": "/kaggle/working/leafnet_output/leafnet_v2_final.pt"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "pytorch": "2.10.0+cu128",
+    "cuda_version": "12.8",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_memory_gb": 15.6,
+    "device": "cuda"
+  },
+  "dataset": {
+    "total_classes": 72,
+    "healthy_classes": 17,
+    "diseased_classes": 55,
+    "total_images": 113625,
+    "healthy_images": 27965,
+    "diseased_images": 85660,
+    "class_details": [
+      {
+        "class": "Apple___alternaria_leaf_spot",
+        "count": 278,
+        "is_healthy": false
+      },
+      {
+        "class": "Apple___black_rot",
+        "count": 621,
+        "is_healthy": false
+      },
+      {
+        "class": "Apple___brown_spot",
+        "count": 215,
+        "is_healthy": false
+      },
+      {
+        "class": "Apple___gray_spot",
+        "count": 395,
+        "is_healthy": false
+      },
+      {
+        "class": "Apple___healthy",
+        "count": 2570,
+        "is_healthy": true
+      },
+      {
+        "class": "Apple___rust",
+        "count": 1241,
+        "is_healthy": false
+      },
+      {
+        "class": "Apple___scab",
+        "count": 1222,
+        "is_healthy": false
+      },
+      {
+        "class": "Bell_pepper___bacterial_spot",
+        "count": 997,
+        "is_healthy": false
+      },
+      {
+        "class": "Bell_pepper___healthy",
+        "count": 1478,
+        "is_healthy": true
+      },
+      {
+        "class": "Blueberry___healthy",
+        "count": 1502,
+        "is_healthy": true
+      },
+      {
+        "class": "Cassava___bacterial_blight",
+        "count": 1087,
+        "is_healthy": false
+      },
+      {
+        "class": "Cassava___brown_streak_disease",
+        "count": 2189,
+        "is_healthy": false
+      },
+      {
+        "class": "Cassava___green_mottle",
+        "count": 2386,
+        "is_healthy": false
+      },
+      {
+        "class": "Cassava___healthy",
+        "count": 2577,
+        "is_healthy": true
+      },
+      {
+        "class": "Cassava___mosaic_disease",
+        "count": 13158,
+        "is_healthy": false
+      },
+      {
+        "class": "Cherry___healthy",
+        "count": 854,
+        "is_healthy": true
+      },
+      {
+        "class": "Cherry___powdery_mildew",
+        "count": 1052,
+        "is_healthy": false
+      },
+      {
+        "class": "Coffee___healthy",
+        "count": 791,
+        "is_healthy": true
+      },
+      {
+        "class": "Coffee___red_spider_mite",
+        "count": 167,
+        "is_healthy": false
+      },
+      {
+        "class": "Coffee___rust",
+        "count": 602,
+        "is_healthy": false
+      },
+      {
+        "class": "Corn___common_rust",
+        "count": 1192,
+        "is_healthy": false
+      },
+      {
+        "class": "Corn___gray_leaf_spot",
+        "count": 513,
+        "is_healthy": false
+      },
+      {
+        "class": "Corn___healthy",
+        "count": 1162,
+        "is_healthy": true
+      },
+      {
+        "class": "Corn___northern_leaf_blight",
+        "count": 985,
+        "is_healthy": false
+      },
+      {
+        "class": "Grape___Leaf_blight",
+        "count": 1076,
+        "is_healthy": false
+      },
+      {
+        "class": "Grape___black_measles",
+        "count": 2671,
+        "is_healthy": false
+      },
+      {
+        "class": "Grape___black_rot",
+        "count": 1580,
+        "is_healthy": false
+      },
+      {
+        "class": "Grape___healthy",
+        "count": 1705,
+        "is_healthy": true
+      },
+      {
+        "class": "Grape___leaf_blight",
+        "count": 400,
+        "is_healthy": false
+      },
+      {
+        "class": "Orange___citrus_greening",
+        "count": 5507,
+        "is_healthy": false
+      },
+      {
+        "class": "Peach___bacterial_spot",
+        "count": 2297,
+        "is_healthy": false
+      },
+      {
+        "class": "Peach___healthy",
+        "count": 360,
+        "is_healthy": true
+      },
+      {
+        "class": "Potato___bacterial_wilt",
+        "count": 569,
+        "is_healthy": false
+      },
+      {
+        "class": "Potato___early_blight",
+        "count": 2628,
+        "is_healthy": false
+      },
+      {
+        "class": "Potato___healthy",
+        "count": 2275,
+        "is_healthy": true
+      },
+      {
+        "class": "Potato___late_blight",
+        "count": 2087,
+        "is_healthy": false
+      },
+      {
+        "class": "Potato___leafroll_virus",
+        "count": 527,
+        "is_healthy": false
+      },
+      {
+        "class": "Potato___mosaic_virus",
+        "count": 666,
+        "is_healthy": false
+      },
+      {
+        "class": "Potato___nematode",
+        "count": 68,
+        "is_healthy": false
+      },
+      {
+        "class": "Potato___pests",
+        "count": 611,
+        "is_healthy": false
+      },
+      {
+        "class": "Potato___phytophthora",
+        "count": 347,
+        "is_healthy": false
+      },
+      {
+        "class": "Raspberry___healthy",
+        "count": 371,
+        "is_healthy": true
+      },
+      {
+        "class": "Rice___bacterial_blight",
+        "count": 1584,
+        "is_healthy": false
+      },
+      {
+        "class": "Rice___blast",
+        "count": 1440,
+        "is_healthy": false
+      },
+      {
+        "class": "Rice___brown_spot",
+        "count": 1600,
+        "is_healthy": false
+      },
+      {
+        "class": "Rice___tungro",
+        "count": 1308,
+        "is_healthy": false
+      },
+      {
+        "class": "Rose___healthy",
+        "count": 4978,
+        "is_healthy": true
+      },
+      {
+        "class": "Rose___rust",
+        "count": 4953,
+        "is_healthy": false
+      },
+      {
+        "class": "Rose___slug_sawfly",
+        "count": 4979,
+        "is_healthy": false
+      },
+      {
+        "class": "Soybean___healthy",
+        "count": 5090,
+        "is_healthy": true
+      },
+      {
+        "class": "Squash___powdery_mildew",
+        "count": 1835,
+        "is_healthy": false
+      },
+      {
+        "class": "Strawberry___healthy",
+        "count": 456,
+        "is_healthy": true
+      },
+      {
+        "class": "Strawberry___leaf_scorch",
+        "count": 1109,
+        "is_healthy": false
+      },
+      {
+        "class": "Sugercane___healthy",
+        "count": 0,
+        "is_healthy": true
+      },
+      {
+        "class": "Sugercane___mosaic",
+        "count": 0,
+        "is_healthy": false
+      },
+      {
+        "class": "Sugercane___red_rot",
+        "count": 0,
+        "is_healthy": false
+      },
+      {
+        "class": "Sugercane___rust",
+        "count": 0,
+        "is_healthy": false
+      },
+      {
+        "class": "Sugercane___yellow_leaf",
+        "count": 0,
+        "is_healthy": false
+      },
+      {
+        "class": "Tomato___bacterial_spot",
+        "count": 2127,
+        "is_healthy": false
+      },
+      {
+        "class": "Tomato___early_blight",
+        "count": 1000,
+        "is_healthy": false
+      },
+      {
+        "class": "Tomato___healthy",
+        "count": 1591,
+        "is_healthy": true
+      },
+      {
+        "class": "Tomato___late_blight",
+        "count": 1908,
+        "is_healthy": false
+      },
+      {
+        "class": "Tomato___leaf_curl",
+        "count": 5357,
+        "is_healthy": false
+      },
+      {
+        "class": "Tomato___leaf_mold",
+        "count": 952,
+        "is_healthy": false
+      },
+      {
+        "class": "Tomato___mosaic_virus",
+        "count": 373,
+        "is_healthy": false
+      },
+      {
+        "class": "Tomato___septoria_leaf_spot",
+        "count": 1771,
+        "is_healthy": false
+      },
+      {
+        "class": "Tomato___spider_mites",
+        "count": 1676,
+        "is_healthy": false
+      },
+      {
+        "class": "Tomato___target_spot",
+        "count": 1404,
+        "is_healthy": false
+      },
+      {
+        "class": "Watermelon___anthracnose",
+        "count": 155,
+        "is_healthy": false
+      },
+      {
+        "class": "Watermelon___downy_mildew",
+        "count": 380,
+        "is_healthy": false
+      },
+      {
+        "class": "Watermelon___healthy",
+        "count": 205,
+        "is_healthy": true
+      },
+      {
+        "class": "Watermelon___mosaic_virus",
+        "count": 415,
+        "is_healthy": false
+      }
+    ]
+  },
+  "annotations": {
+    "total_samples": 54759,
+    "healthy_samples": 13301,
+    "diseased_samples": 41458,
+    "num_classes": 40,
+    "all_classes": [
+      "healthy",
+      "Leaf blight",
+      "alternaria leaf spot",
+      "anthracnose",
+      "bacterial blight",
+      "bacterial spot",
+      "bacterial wilt",
+      "black measles",
+      "black rot",
+      "blast",
+      "brown spot",
+      "brown streak disease",
+      "citrus greening",
+      "common rust",
+      "downy mildew",
+      "early blight",
+      "gray leaf spot",
+      "gray spot",
+      "green mottle",
+      "late blight",
+      "leaf blight",
+      "leaf curl",
+      "leaf mold",
+      "leaf scorch",
+      "leafroll virus",
+      "mosaic disease",
+      "mosaic virus",
+      "nematode",
+      "northern leaf blight",
+      "pests",
+      "phytophthora",
+      "powdery mildew",
+      "red spider mite",
+      "rust",
+      "scab",
+      "septoria leaf spot",
+      "slug sawfly",
+      "spider mites",
+      "target spot",
+      "tungro"
+    ],
+    "skipped_ghost_folders": [
+      "Sugercane___healthy",
+      "Sugercane___mosaic",
+      "Sugercane___red_rot",
+      "Sugercane___rust",
+      "Sugercane___yellow_leaf"
+    ],
+    "avg_severity_diseased": 0.1279,
+    "zero_support_classes": [],
+    "annotation_csv": "/kaggle/working/annotations_v2.csv",
+    "balancing": {
+      "cap": 1000,
+      "aug_target": 400,
+      "min_support": 50,
+      "capped": 39,
+      "augmented": 12,
+      "kept": 16,
+      "dropped": 0,
+      "dropped_classes": []
+    },
+    "ghost_fix_applied": "5 zero-image folders removed",
+    "fix_1_applied": "healthy class at index 0",
+    "fix_3_applied": "HSV severity as ground truth",
+    "balancing_applied": "cap=1000, aug=400, drop<50",
+    "train_size": 43807,
+    "val_size": 10952,
+    "pos_weight_clamp_max": 12.0,
+    "pos_weight_raw_mean": 67.59,
+    "pos_weight_raw_max": 135.9,
+    "pos_weight_clamped_mean": 11.7779,
+    "pos_weight_clamped_max": 12.0,
+    "fix_2_applied": "pos_weight clamped to max=12.0",
+    "heavy_transform_applied": "needs_aug=True rows get heavy augmentation"
+  },
+  "model_architecture": {
+    "name": "LeafNetV2",
+    "backbone": "efficientnet_b0",
+    "pretrained": true,
+    "pretrained_source": "timm (built-in cache)",
+    "attention": "CBAM (channel + spatial)",
+    "num_classes": 40,
+    "total_params": 5175559,
+    "trainable_params": 5175559,
+    "total_params_M": 5.176,
+    "disease_head_dims": [
+      1280,
+      512,
+      256,
+      40
+    ],
+    "severity_head_dims": [
+      1280,
+      128,
+      1
+    ],
+    "fix_4": "EfficientNet-B0 backbone",
+    "fix_6": "CBAM spatial+channel attention",
+    "fix_net": "timm built-in pretrained (no wget)"
+  },
+  "training_config": {
+    "img_size": 224,
+    "batch_size": 32,
+    "num_epochs": 30,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "val_split": 0.2,
+    "disease_threshold": 0.35,
+    "label_smoothing": 0.05,
+    "patience": 8,
+    "loss_weights": {
+      "disease": 0.85,
+      "severity": 0.15
+    },
+    "optimizer": "AdamW",
+    "scheduler": "OneCycleLR",
+    "backbone_lr": 2.9999999999999997e-05,
+    "fix_2": "pos_weight added to BCEWithLogitsLoss"
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7781,
+      "val_loss": 0.3871,
+      "train_macro_f1": 0.0663,
+      "val_macro_f1": 0.1252,
+      "train_micro_f1": 0.0744,
+      "val_micro_f1": 0.15,
+      "lr": 8.4e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6521,
+      "val_loss": 0.2922,
+      "train_macro_f1": 0.194,
+      "val_macro_f1": 0.3299,
+      "train_micro_f1": 0.2316,
+      "val_micro_f1": 0.3742,
+      "lr": 0.0002281
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6206,
+      "val_loss": 0.2609,
+      "train_macro_f1": 0.2851,
+      "val_macro_f1": 0.5334,
+      "train_micro_f1": 0.3375,
+      "val_micro_f1": 0.5705,
+      "lr": 0.0003
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6081,
+      "val_loss": 0.2504,
+      "train_macro_f1": 0.3538,
+      "val_macro_f1": 0.6596,
+      "train_micro_f1": 0.4116,
+      "val_micro_f1": 0.6803,
+      "lr": 0.000299
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.602,
+      "val_loss": 0.2461,
+      "train_macro_f1": 0.4025,
+      "val_macro_f1": 0.7227,
+      "train_micro_f1": 0.4615,
+      "val_micro_f1": 0.7362,
+      "lr": 0.000296
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5988,
+      "val_loss": 0.2444,
+      "train_macro_f1": 0.4427,
+      "val_macro_f1": 0.7654,
+      "train_micro_f1": 0.5004,
+      "val_micro_f1": 0.7796,
+      "lr": 0.0002909
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5964,
+      "val_loss": 0.2386,
+      "train_macro_f1": 0.4742,
+      "val_macro_f1": 0.7985,
+      "train_micro_f1": 0.5301,
+      "val_micro_f1": 0.8135,
+      "lr": 0.000284
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5945,
+      "val_loss": 0.2417,
+      "train_macro_f1": 0.5036,
+      "val_macro_f1": 0.8202,
+      "train_micro_f1": 0.5575,
+      "val_micro_f1": 0.8287,
+      "lr": 0.0002753
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5931,
+      "val_loss": 0.2414,
+      "train_macro_f1": 0.5298,
+      "val_macro_f1": 0.837,
+      "train_micro_f1": 0.5812,
+      "val_micro_f1": 0.8347,
+      "lr": 0.0002649
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.5918,
+      "val_loss": 0.2395,
+      "train_macro_f1": 0.5513,
+      "val_macro_f1": 0.8491,
+      "train_micro_f1": 0.5997,
+      "val_micro_f1": 0.8549,
+      "lr": 0.0002529
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.5907,
+      "val_loss": 0.2369,
+      "train_macro_f1": 0.5723,
+      "val_macro_f1": 0.8684,
+      "train_micro_f1": 0.6196,
+      "val_micro_f1": 0.8725,
+      "lr": 0.0002396
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.5901,
+      "val_loss": 0.2371,
+      "train_macro_f1": 0.5906,
+      "val_macro_f1": 0.8739,
+      "train_micro_f1": 0.6341,
+      "val_micro_f1": 0.8834,
+      "lr": 0.000225
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.5894,
+      "val_loss": 0.2382,
+      "train_macro_f1": 0.6041,
+      "val_macro_f1": 0.8763,
+      "train_micro_f1": 0.6472,
+      "val_micro_f1": 0.8805,
+      "lr": 0.0002094
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.5887,
+      "val_loss": 0.238,
+      "train_macro_f1": 0.6224,
+      "val_macro_f1": 0.8807,
+      "train_micro_f1": 0.6608,
+      "val_micro_f1": 0.8775,
+      "lr": 0.000193
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.5879,
+      "val_loss": 0.2383,
+      "train_macro_f1": 0.6317,
+      "val_macro_f1": 0.8932,
+      "train_micro_f1": 0.6715,
+      "val_micro_f1": 0.8955,
+      "lr": 0.000176
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.5874,
+      "val_loss": 0.2371,
+      "train_macro_f1": 0.6438,
+      "val_macro_f1": 0.8933,
+      "train_micro_f1": 0.6806,
+      "val_micro_f1": 0.9004,
+      "lr": 0.0001587
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.587,
+      "val_loss": 0.2376,
+      "train_macro_f1": 0.6551,
+      "val_macro_f1": 0.8939,
+      "train_micro_f1": 0.6913,
+      "val_micro_f1": 0.8986,
+      "lr": 0.0001413
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.5865,
+      "val_loss": 0.2377,
+      "train_macro_f1": 0.6671,
+      "val_macro_f1": 0.8984,
+      "train_micro_f1": 0.7023,
+      "val_micro_f1": 0.9033,
+      "lr": 0.0001239
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.586,
+      "val_loss": 0.2369,
+      "train_macro_f1": 0.6778,
+      "val_macro_f1": 0.9,
+      "train_micro_f1": 0.711,
+      "val_micro_f1": 0.9074,
+      "lr": 0.000107
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.5858,
+      "val_loss": 0.2378,
+      "train_macro_f1": 0.6852,
+      "val_macro_f1": 0.9,
+      "train_micro_f1": 0.7169,
+      "val_micro_f1": 0.907,
+      "lr": 9.06e-05
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.5854,
+      "val_loss": 0.2374,
+      "train_macro_f1": 0.6917,
+      "val_macro_f1": 0.9034,
+      "train_micro_f1": 0.7233,
+      "val_micro_f1": 0.9103,
+      "lr": 7.5e-05
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.5854,
+      "val_loss": 0.2362,
+      "train_macro_f1": 0.6992,
+      "val_macro_f1": 0.9051,
+      "train_micro_f1": 0.7286,
+      "val_micro_f1": 0.9121,
+      "lr": 6.04e-05
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.585,
+      "val_loss": 0.2374,
+      "train_macro_f1": 0.7009,
+      "val_macro_f1": 0.9047,
+      "train_micro_f1": 0.7311,
+      "val_micro_f1": 0.9111,
+      "lr": 4.71e-05
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.5851,
+      "val_loss": 0.2376,
+      "train_macro_f1": 0.7062,
+      "val_macro_f1": 0.9036,
+      "train_micro_f1": 0.735,
+      "val_micro_f1": 0.9101,
+      "lr": 3.51e-05
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.5849,
+      "val_loss": 0.2373,
+      "train_macro_f1": 0.7103,
+      "val_macro_f1": 0.9065,
+      "train_micro_f1": 0.7398,
+      "val_micro_f1": 0.913,
+      "lr": 2.47e-05
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.5847,
+      "val_loss": 0.2378,
+      "train_macro_f1": 0.712,
+      "val_macro_f1": 0.9045,
+      "train_micro_f1": 0.7422,
+      "val_micro_f1": 0.911,
+      "lr": 1.6e-05
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.5845,
+      "val_loss": 0.2374,
+      "train_macro_f1": 0.7158,
+      "val_macro_f1": 0.9091,
+      "train_micro_f1": 0.7444,
+      "val_micro_f1": 0.9166,
+      "lr": 9e-06
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.5845,
+      "val_loss": 0.2373,
+      "train_macro_f1": 0.7175,
+      "val_macro_f1": 0.9086,
+      "train_micro_f1": 0.7472,
+      "val_micro_f1": 0.9162,
+      "lr": 4e-06
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.5847,
+      "val_loss": 0.2376,
+      "train_macro_f1": 0.7165,
+      "val_macro_f1": 0.9078,
+      "train_micro_f1": 0.7446,
+      "val_micro_f1": 0.9125,
+      "lr": 1e-06
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.5845,
+      "val_loss": 0.2377,
+      "train_macro_f1": 0.718,
+      "val_macro_f1": 0.9092,
+      "train_micro_f1": 0.7472,
+      "val_micro_f1": 0.914,
+      "lr": 0.0
+    }
+  ],
+  "best_epoch": {
+    "epoch": 30,
+    "val_macro_f1": 0.9092,
+    "model_path": "/kaggle/working/leafnet_best_v2.pt"
+  },
+  "evaluation_metrics": {
+    "macro_f1": 0.9092,
+    "micro_f1": 0.914,
+    "weighted_f1": 0.9267,
+    "macro_precision": 0.8577,
+    "macro_recall": 0.9897,
+    "threshold_used": 0.35,
+    "healthy_class": {
+      "f1": 0.9491,
+      "precision": 0.9153,
+      "recall": 0.9854,
+      "support": 2676
+    },
+    "threshold_sweep_extended": [
+      {
+        "threshold": 0.2,
+        "macro_f1": 0.0606,
+        "micro_f1": 0.0501,
+        "precision": 0.041,
+        "recall": 0.9995,
+        "healthy_f1": 0.9288
+      },
+      {
+        "threshold": 0.25,
+        "macro_f1": 0.2134,
+        "micro_f1": 0.2112,
+        "precision": 0.1319,
+        "recall": 0.9958,
+        "healthy_f1": 0.94
+      },
+      {
+        "threshold": 0.3,
+        "macro_f1": 0.8579,
+        "micro_f1": 0.8659,
+        "precision": 0.776,
+        "recall": 0.9914,
+        "healthy_f1": 0.947
+      },
+      {
+        "threshold": 0.35,
+        "macro_f1": 0.9092,
+        "micro_f1": 0.914,
+        "precision": 0.8577,
+        "recall": 0.9897,
+        "healthy_f1": 0.9491
+      },
+      {
+        "threshold": 0.4,
+        "macro_f1": 0.9246,
+        "micro_f1": 0.9295,
+        "precision": 0.8841,
+        "recall": 0.9878,
+        "healthy_f1": 0.9556
+      },
+      {
+        "threshold": 0.45,
+        "macro_f1": 0.9311,
+        "micro_f1": 0.9363,
+        "precision": 0.8968,
+        "recall": 0.9842,
+        "healthy_f1": 0.9582
+      },
+      {
+        "threshold": 0.5,
+        "macro_f1": 0.9365,
+        "micro_f1": 0.9411,
+        "precision": 0.9074,
+        "recall": 0.9821,
+        "healthy_f1": 0.9606
+      },
+      {
+        "threshold": 0.55,
+        "macro_f1": 0.9398,
+        "micro_f1": 0.9441,
+        "precision": 0.915,
+        "recall": 0.9796,
+        "healthy_f1": 0.9618
+      },
+      {
+        "threshold": 0.6,
+        "macro_f1": 0.9419,
+        "micro_f1": 0.9469,
+        "precision": 0.9206,
+        "recall": 0.9769,
+        "healthy_f1": 0.9625
+      },
+      {
+        "threshold": 0.65,
+        "macro_f1": 0.9433,
+        "micro_f1": 0.9488,
+        "precision": 0.9248,
+        "recall": 0.9751,
+        "healthy_f1": 0.9642
+      },
+      {
+        "threshold": 0.7,
+        "macro_f1": 0.9435,
+        "micro_f1": 0.9494,
+        "precision": 0.9275,
+        "recall": 0.9724,
+        "healthy_f1": 0.9647
+      },
+      {
+        "threshold": 0.75,
+        "macro_f1": 0.9451,
+        "micro_f1": 0.9509,
+        "precision": 0.9328,
+        "recall": 0.9692,
+        "healthy_f1": 0.964
+      },
+      {
+        "threshold": 0.8,
+        "macro_f1": 0.9466,
+        "micro_f1": 0.9533,
+        "precision": 0.9386,
+        "recall": 0.9636,
+        "healthy_f1": 0.9636
+      },
+      {
+        "threshold": 0.85,
+        "macro_f1": 0.9392,
+        "micro_f1": 0.9581,
+        "precision": 0.948,
+        "recall": 0.9384,
+        "healthy_f1": 0.9635
+      }
+    ],
+    "optimal_threshold_extended": {
+      "threshold": 0.8,
+      "macro_f1": 0.9466,
+      "micro_f1": 0.9533,
+      "precision": 0.9386,
+      "recall": 0.9636,
+      "healthy_f1": 0.9636
+    },
+    "per_class_optimal_threshold": [
+      {
+        "class": "anthracnose",
+        "optimal_threshold": 0.35,
+        "best_f1": 1.0,
+        "support": 95
+      },
+      {
+        "class": "bacterial spot",
+        "optimal_threshold": 0.7,
+        "best_f1": 1.0,
+        "support": 559
+      },
+      {
+        "class": "black rot",
+        "optimal_threshold": 0.85,
+        "best_f1": 1.0,
+        "support": 317
+      },
+      {
+        "class": "blast",
+        "optimal_threshold": 0.45,
+        "best_f1": 1.0,
+        "support": 199
+      },
+      {
+        "class": "brown spot",
+        "optimal_threshold": 0.75,
+        "best_f1": 1.0,
+        "support": 273
+      },
+      {
+        "class": "citrus greening",
+        "optimal_threshold": 0.65,
+        "best_f1": 1.0,
+        "support": 200
+      },
+      {
+        "class": "common rust",
+        "optimal_threshold": 0.5,
+        "best_f1": 1.0,
+        "support": 191
+      },
+      {
+        "class": "downy mildew",
+        "optimal_threshold": 0.3,
+        "best_f1": 1.0,
+        "support": 75
+      },
+      {
+        "class": "gray spot",
+        "optimal_threshold": 0.8,
+        "best_f1": 1.0,
+        "support": 72
+      },
+      {
+        "class": "leaf curl",
+        "optimal_threshold": 0.9,
+        "best_f1": 1.0,
+        "support": 187
+      },
+      {
+        "class": "leaf mold",
+        "optimal_threshold": 0.8,
+        "best_f1": 1.0,
+        "support": 185
+      },
+      {
+        "class": "leaf scorch",
+        "optimal_threshold": 0.4,
+        "best_f1": 1.0,
+        "support": 193
+      },
+      {
+        "class": "leafroll virus",
+        "optimal_threshold": 0.4,
+        "best_f1": 1.0,
+        "support": 112
+      },
+      {
+        "class": "powdery mildew",
+        "optimal_threshold": 0.4,
+        "best_f1": 1.0,
+        "support": 415
+      },
+      {
+        "class": "septoria leaf spot",
+        "optimal_threshold": 0.8,
+        "best_f1": 1.0,
+        "support": 183
+      },
+      {
+        "class": "spider mites",
+        "optimal_threshold": 0.9,
+        "best_f1": 1.0,
+        "support": 195
+      },
+      {
+        "class": "tungro",
+        "optimal_threshold": 0.35,
+        "best_f1": 1.0,
+        "support": 193
+      },
+      {
+        "class": "late blight",
+        "optimal_threshold": 0.8,
+        "best_f1": 0.9975,
+        "support": 396
+      },
+      {
+        "class": "black measles",
+        "optimal_threshold": 0.5,
+        "best_f1": 0.9973,
+        "support": 187
+      },
+      {
+        "class": "mosaic virus",
+        "optimal_threshold": 0.85,
+        "best_f1": 0.9967,
+        "support": 301
+      },
+      {
+        "class": "target spot",
+        "optimal_threshold": 0.9,
+        "best_f1": 0.9956,
+        "support": 226
+      },
+      {
+        "class": "early blight",
+        "optimal_threshold": 0.85,
+        "best_f1": 0.995,
+        "support": 401
+      },
+      {
+        "class": "scab",
+        "optimal_threshold": 0.85,
+        "best_f1": 0.9949,
+        "support": 196
+      },
+      {
+        "class": "slug sawfly",
+        "optimal_threshold": 0.35,
+        "best_f1": 0.9928,
+        "support": 207
+      },
+      {
+        "class": "bacterial wilt",
+        "optimal_threshold": 0.65,
+        "best_f1": 0.9879,
+        "support": 124
+      },
+      {
+        "class": "northern leaf blight",
+        "optimal_threshold": 0.8,
+        "best_f1": 0.9871,
+        "support": 195
+      },
+      {
+        "class": "nematode",
+        "optimal_threshold": 0.55,
+        "best_f1": 0.9816,
+        "support": 80
+      },
+      {
+        "class": "gray leaf spot",
+        "optimal_threshold": 0.9,
+        "best_f1": 0.9811,
+        "support": 105
+      },
+      {
+        "class": "alternaria leaf spot",
+        "optimal_threshold": 0.85,
+        "best_f1": 0.9787,
+        "support": 70
+      },
+      {
+        "class": "healthy",
+        "optimal_threshold": 0.7,
+        "best_f1": 0.9647,
+        "support": 2676
+      },
+      {
+        "class": "rust",
+        "optimal_threshold": 0.85,
+        "best_f1": 0.9539,
+        "support": 535
+      },
+      {
+        "class": "phytophthora",
+        "optimal_threshold": 0.9,
+        "best_f1": 0.9467,
+        "support": 74
+      },
+      {
+        "class": "pests",
+        "optimal_threshold": 0.65,
+        "best_f1": 0.9375,
+        "support": 127
+      },
+      {
+        "class": "mosaic disease",
+        "optimal_threshold": 0.85,
+        "best_f1": 0.8495,
+        "support": 200
+      },
+      {
+        "class": "Leaf blight",
+        "optimal_threshold": 0.4,
+        "best_f1": 0.8494,
+        "support": 220
+      },
+      {
+        "class": "bacterial blight",
+        "optimal_threshold": 0.75,
+        "best_f1": 0.8458,
+        "support": 405
+      },
+      {
+        "class": "red spider mite",
+        "optimal_threshold": 0.8,
+        "best_f1": 0.8136,
+        "support": 87
+      },
+      {
+        "class": "green mottle",
+        "optimal_threshold": 0.75,
+        "best_f1": 0.7595,
+        "support": 199
+      },
+      {
+        "class": "brown streak disease",
+        "optimal_threshold": 0.8,
+        "best_f1": 0.7425,
+        "support": 219
+      },
+      {
+        "class": "leaf blight",
+        "optimal_threshold": 0.35,
+        "best_f1": 0.4149,
+        "support": 78
+      }
+    ]
+  },
+  "per_class_metrics": {
+    "classes": [
+      {
+        "class": "healthy",
+        "f1": 0.9491,
+        "precision": 0.9153,
+        "recall": 0.9854,
+        "support": 2676
+      },
+      {
+        "class": "Leaf blight",
+        "f1": 0.8462,
+        "precision": 0.7333,
+        "recall": 1.0,
+        "support": 220
+      },
+      {
+        "class": "alternaria leaf spot",
+        "f1": 0.9396,
+        "precision": 0.8861,
+        "recall": 1.0,
+        "support": 70
+      },
+      {
+        "class": "anthracnose",
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 95
+      },
+      {
+        "class": "bacterial blight",
+        "f1": 0.7671,
+        "precision": 0.6464,
+        "recall": 0.9432,
+        "support": 405
+      },
+      {
+        "class": "bacterial spot",
+        "f1": 0.9876,
+        "precision": 0.9756,
+        "recall": 1.0,
+        "support": 559
+      },
+      {
+        "class": "bacterial wilt",
+        "f1": 0.943,
+        "precision": 0.8921,
+        "recall": 1.0,
+        "support": 124
+      },
+      {
+        "class": "black measles",
+        "f1": 0.9842,
+        "precision": 0.9689,
+        "recall": 1.0,
+        "support": 187
+      },
+      {
+        "class": "black rot",
+        "f1": 0.9922,
+        "precision": 0.9845,
+        "recall": 1.0,
+        "support": 317
+      },
+      {
+        "class": "blast",
+        "f1": 0.995,
+        "precision": 0.99,
+        "recall": 1.0,
+        "support": 199
+      },
+      {
+        "class": "brown spot",
+        "f1": 0.982,
+        "precision": 0.9647,
+        "recall": 1.0,
+        "support": 273
+      },
+      {
+        "class": "brown streak disease",
+        "f1": 0.6274,
+        "precision": 0.4817,
+        "recall": 0.8995,
+        "support": 219
+      },
+      {
+        "class": "citrus greening",
+        "f1": 0.9901,
+        "precision": 0.9804,
+        "recall": 1.0,
+        "support": 200
+      },
+      {
+        "class": "common rust",
+        "f1": 0.9871,
+        "precision": 0.9745,
+        "recall": 1.0,
+        "support": 191
+      },
+      {
+        "class": "downy mildew",
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 75
+      },
+      {
+        "class": "early blight",
+        "f1": 0.9491,
+        "precision": 0.9032,
+        "recall": 1.0,
+        "support": 401
+      },
+      {
+        "class": "gray leaf spot",
+        "f1": 0.8898,
+        "precision": 0.8015,
+        "recall": 1.0,
+        "support": 105
+      },
+      {
+        "class": "gray spot",
+        "f1": 0.9412,
+        "precision": 0.8889,
+        "recall": 1.0,
+        "support": 72
+      },
+      {
+        "class": "green mottle",
+        "f1": 0.6099,
+        "precision": 0.4613,
+        "recall": 0.8995,
+        "support": 199
+      },
+      {
+        "class": "late blight",
+        "f1": 0.9612,
+        "precision": 0.9252,
+        "recall": 1.0,
+        "support": 396
+      },
+      {
+        "class": "leaf blight",
+        "f1": 0.4149,
+        "precision": 0.2617,
+        "recall": 1.0,
+        "support": 78
+      },
+      {
+        "class": "leaf curl",
+        "f1": 0.9842,
+        "precision": 0.9689,
+        "recall": 1.0,
+        "support": 187
+      },
+      {
+        "class": "leaf mold",
+        "f1": 0.992,
+        "precision": 0.984,
+        "recall": 1.0,
+        "support": 185
+      },
+      {
+        "class": "leaf scorch",
+        "f1": 0.9923,
+        "precision": 0.9847,
+        "recall": 1.0,
+        "support": 193
+      },
+      {
+        "class": "leafroll virus",
+        "f1": 0.9912,
+        "precision": 0.9825,
+        "recall": 1.0,
+        "support": 112
+      },
+      {
+        "class": "mosaic disease",
+        "f1": 0.7212,
+        "precision": 0.574,
+        "recall": 0.97,
+        "support": 200
+      },
+      {
+        "class": "mosaic virus",
+        "f1": 0.9525,
+        "precision": 0.9094,
+        "recall": 1.0,
+        "support": 301
+      },
+      {
+        "class": "nematode",
+        "f1": 0.9357,
+        "precision": 0.8791,
+        "recall": 1.0,
+        "support": 80
+      },
+      {
+        "class": "northern leaf blight",
+        "f1": 0.9602,
+        "precision": 0.9324,
+        "recall": 0.9897,
+        "support": 195
+      },
+      {
+        "class": "pests",
+        "f1": 0.8562,
+        "precision": 0.7576,
+        "recall": 0.9843,
+        "support": 127
+      },
+      {
+        "class": "phytophthora",
+        "f1": 0.8391,
+        "precision": 0.73,
+        "recall": 0.9865,
+        "support": 74
+      },
+      {
+        "class": "powdery mildew",
+        "f1": 0.9988,
+        "precision": 0.9976,
+        "recall": 1.0,
+        "support": 415
+      },
+      {
+        "class": "red spider mite",
+        "f1": 0.7321,
+        "precision": 0.5985,
+        "recall": 0.9425,
+        "support": 87
+      },
+      {
+        "class": "rust",
+        "f1": 0.8924,
+        "precision": 0.8107,
+        "recall": 0.9925,
+        "support": 535
+      },
+      {
+        "class": "scab",
+        "f1": 0.9138,
+        "precision": 0.8412,
+        "recall": 1.0,
+        "support": 196
+      },
+      {
+        "class": "septoria leaf spot",
+        "f1": 0.9457,
+        "precision": 0.8971,
+        "recall": 1.0,
+        "support": 183
+      },
+      {
+        "class": "slug sawfly",
+        "f1": 0.9928,
+        "precision": 0.9904,
+        "recall": 0.9952,
+        "support": 207
+      },
+      {
+        "class": "spider mites",
+        "f1": 0.9489,
+        "precision": 0.9028,
+        "recall": 1.0,
+        "support": 195
+      },
+      {
+        "class": "target spot",
+        "f1": 0.9638,
+        "precision": 0.93,
+        "recall": 1.0,
+        "support": 226
+      },
+      {
+        "class": "tungro",
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 193
+      }
+    ],
+    "top_5_by_f1": [
+      {
+        "class": "tungro",
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 193
+      },
+      {
+        "class": "anthracnose",
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 95
+      },
+      {
+        "class": "downy mildew",
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 75
+      },
+      {
+        "class": "powdery mildew",
+        "f1": 0.9988,
+        "precision": 0.9976,
+        "recall": 1.0,
+        "support": 415
+      },
+      {
+        "class": "blast",
+        "f1": 0.995,
+        "precision": 0.99,
+        "recall": 1.0,
+        "support": 199
+      }
+    ],
+    "bottom_5_by_f1": [
+      {
+        "class": "leaf blight",
+        "f1": 0.4149,
+        "precision": 0.2617,
+        "recall": 1.0,
+        "support": 78
+      },
+      {
+        "class": "green mottle",
+        "f1": 0.6099,
+        "precision": 0.4613,
+        "recall": 0.8995,
+        "support": 199
+      },
+      {
+        "class": "brown streak disease",
+        "f1": 0.6274,
+        "precision": 0.4817,
+        "recall": 0.8995,
+        "support": 219
+      },
+      {
+        "class": "mosaic disease",
+        "f1": 0.7212,
+        "precision": 0.574,
+        "recall": 0.97,
+        "support": 200
+      },
+      {
+        "class": "red spider mite",
+        "f1": 0.7321,
+        "precision": 0.5985,
+        "recall": 0.9425,
+        "support": 87
+      }
+    ]
+  },
+  "severity_analysis": {
+    "method": "HSV color thresholding + morphological filtering (FIX #7)",
+    "mild_threshold": 0.15,
+    "moderate_threshold": 0.4,
+    "test_samples": [
+      {
+        "class": "Apple___alternaria_leaf_spot",
+        "score": 0.0076,
+        "grade": "MILD \ud83d\udfe1",
+        "area_pct": 0.8
+      },
+      {
+        "class": "Apple___black_rot",
+        "score": 0.0094,
+        "grade": "MILD \ud83d\udfe1",
+        "area_pct": 0.9
+      },
+      {
+        "class": "Apple___brown_spot",
+        "score": 0.763,
+        "grade": "SEVERE \ud83d\udd34",
+        "area_pct": 76.3
+      },
+      {
+        "class": "Apple___gray_spot",
+        "score": 0.0408,
+        "grade": "MILD \ud83d\udfe1",
+        "area_pct": 4.1
+      },
+      {
+        "class": "Apple___rust",
+        "score": 0.1108,
+        "grade": "MILD \ud83d\udfe1",
+        "area_pct": 11.1
+      },
+      {
+        "class": "Apple___scab",
+        "score": 0.0019,
+        "grade": "MILD \ud83d\udfe1",
+        "area_pct": 0.2
+      }
+    ]
+  },
+  "inference_samples": [
+    {
+      "image_path": "/kaggle/input/datasets/nirmalsankalana/plant-diseases-training-dataset/data/Apple___alternaria_leaf_spot/113045.jpg",
+      "detected": [
+        {
+          "class": "alternaria leaf spot",
+          "confidence_pct": 99.0,
+          "type": "disease"
+        }
+      ],
+      "is_healthy_predicted": false,
+      "has_disease": true,
+      "top3_predictions": [
+        {
+          "class": "alternaria leaf spot",
+          "confidence_pct": 99.0
+        },
+        {
+          "class": "green mottle",
+          "confidence_pct": 29.0
+        },
+        {
+          "class": "pests",
+          "confidence_pct": 28.3
+        }
+      ],
+      "severity_score": 0.0076,
+      "severity_grade": "MILD \ud83d\udfe1",
+      "affected_area_pct": 0.8,
+      "model_severity": 0.034,
+      "threshold_used": 0.8
+    },
+    {
+      "image_path": "/kaggle/input/datasets/nirmalsankalana/plant-diseases-training-dataset/data/Apple___black_rot/42970.jpg",
+      "detected": [
+        {
+          "class": "black rot",
+          "confidence_pct": 99.7,
+          "type": "disease"
+        }
+      ],
+      "is_healthy_predicted": false,
+      "has_disease": true,
+      "top3_predictions": [
+        {
+          "class": "black rot",
+          "confidence_pct": 99.7
+        },
+        {
+          "class": "spider mites",
+          "confidence_pct": 26.5
+        },
+        {
+          "class": "early blight",
+          "confidence_pct": 25.1
+        }
+      ],
+      "severity_score": 0.0094,
+      "severity_grade": "MILD \ud83d\udfe1",
+      "affected_area_pct": 0.9,
+      "model_severity": 0.002,
+      "threshold_used": 0.8
+    },
+    {
+      "image_path": "/kaggle/input/datasets/nirmalsankalana/plant-diseases-training-dataset/data/Apple___brown_spot/113340.jpg",
+      "detected": [
+        {
+          "class": "brown spot",
+          "confidence_pct": 99.4,
+          "type": "disease"
+        }
+      ],
+      "is_healthy_predicted": false,
+      "has_disease": true,
+      "top3_predictions": [
+        {
+          "class": "brown spot",
+          "confidence_pct": 99.4
+        },
+        {
+          "class": "mosaic virus",
+          "confidence_pct": 26.1
+        },
+        {
+          "class": "citrus greening",
+          "confidence_pct": 25.9
+        }
+      ],
+      "severity_score": 0.763,
+      "severity_grade": "SEVERE \ud83d\udd34",
+      "affected_area_pct": 76.3,
+      "model_severity": 0.707,
+      "threshold_used": 0.8
+    },
+    {
+      "image_path": "/kaggle/input/datasets/nirmalsankalana/plant-diseases-training-dataset/data/Apple___gray_spot/113693.jpg",
+      "detected": [
+        {
+          "class": "gray spot",
+          "confidence_pct": 99.6,
+          "type": "disease"
+        }
+      ],
+      "is_healthy_predicted": false,
+      "has_disease": true,
+      "top3_predictions": [
+        {
+          "class": "gray spot",
+          "confidence_pct": 99.6
+        },
+        {
+          "class": "late blight",
+          "confidence_pct": 23.4
+        },
+        {
+          "class": "red spider mite",
+          "confidence_pct": 23.2
+        }
+      ],
+      "severity_score": 0.0408,
+      "severity_grade": "MILD \ud83d\udfe1",
+      "affected_area_pct": 4.1,
+      "model_severity": 0.026,
+      "threshold_used": 0.8
+    },
+    {
+      "image_path": "/kaggle/input/datasets/nirmalsankalana/plant-diseases-training-dataset/data/Apple___healthy/44504.jpg",
+      "detected": [
+        {
+          "class": "healthy",
+          "confidence_pct": 99.4,
+          "type": "healthy"
+        }
+      ],
+      "is_healthy_predicted": true,
+      "has_disease": false,
+      "top3_predictions": [
+        {
+          "class": "healthy",
+          "confidence_pct": 99.4
+        },
+        {
+          "class": "green mottle",
+          "confidence_pct": 26.0
+        },
+        {
+          "class": "black rot",
+          "confidence_pct": 25.9
+        }
+      ],
+      "severity_score": 0.0,
+      "severity_grade": "MILD \ud83d\udfe1",
+      "affected_area_pct": 0.0,
+      "model_severity": 0.0,
+      "threshold_used": 0.8
+    }
+  ],
+  "bugs_fixed": [
+    {
+      "id": 1,
+      "bug": "Healthy always predicted",
+      "fix": "Added is_healthy as output class"
+    },
+    {
+      "id": 2,
+      "bug": "No class imbalance handling",
+      "fix": "pos_weight in BCEWithLogitsLoss"
+    },
+    {
+      "id": 3,
+      "bug": "Bogus severity label",
+      "fix": "Real HSV-based severity ground truth"
+    },
+    {
+      "id": 4,
+      "bug": "Custom CNN too small",
+      "fix": "EfficientNet-B0 pretrained backbone"
+    },
+    {
+      "id": 5,
+      "bug": "Overly aggressive augmentation",
+      "fix": "Balanced augmentation pipeline"
+    },
+    {
+      "id": 6,
+      "bug": "Channel-only attention",
+      "fix": "CBAM spatial+channel attention"
+    },
+    {
+      "id": 7,
+      "bug": "Unreliable HSV severity",
+      "fix": "Improved HSV + morphological filtering"
+    }
+  ],
+  "training_history_summary": {
+    "total_epochs_trained": 30,
+    "best_epoch": 30,
+    "best_val_macro_f1": 0.9092,
+    "final_train_macro_f1": 0.718,
+    "final_val_macro_f1": 0.9092,
+    "final_train_loss": 0.5845,
+    "final_val_loss": 0.2377
+  },
+  "summary": {
+    "model": "LeafNet v2",
+    "backbone": "EfficientNet-B0 (pretrained)",
+    "total_params_M": 5.176,
+    "num_classes": 40,
+    "best_val_macro_f1": 0.9092,
+    "best_epoch": 30,
+    "macro_f1_evaluation": 0.9092,
+    "micro_f1_evaluation": 0.914,
+    "healthy_class_f1": 0.9491,
+    "bugs_fixed_count": 7,
+    "key_fixes": [
+      "Healthy class added as output class \u2192 no more always-healthy prediction",
+      "pos_weight in BCEWithLogitsLoss \u2192 class imbalance handled",
+      "Real HSV severity as GT \u2192 accurate severity regression",
+      "EfficientNet-B0 backbone \u2192 much stronger feature extraction",
+      "Threshold lowered 0.5\u21920.35 \u2192 more sensitive detection"
+    ]
+  }
+}

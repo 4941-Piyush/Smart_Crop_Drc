@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeafNet v2 — Leaf Disease Detection</title>
+  <meta name="description"
+    content="Upload a leaf photo and get instant disease detection using LeafNet v2 — trained on 113,000+ images across 72 plant species." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style media="not all">
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #050d0a;
+      --surface: #0b1a13;
+      --surface2: #0f2218;
+      --border: rgba(52, 211, 153, 0.12);
+      --border-bright: rgba(52, 211, 153, 0.35);
+      --green: #34d399;
+      --green-dim: #059669;
+      --green-glow: rgba(52, 211, 153, 0.15);
+      --text: #e2faf0;
+      --text-muted: #6b9e85;
+      --text-dim: #3d6b55;
+      --red: #f87171;
+      --orange: #fb923c;
+      --yellow: #fbbf24;
+      --radius: 20px;
+      --radius-sm: 12px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background ── */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 0%, rgba(52, 211, 153, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, rgba(5, 150, 105, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(15, 34, 24, 0.4) 0%, transparent 70%);
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(52, 211, 153, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(52, 211, 153, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── Layout ── */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Header ── */
+    header {
+      position: relative;
+      z-index: 10;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--green), #10b981);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
+      }
+
+      50% {
+        box-shadow: 0 0 35px rgba(52, 211, 153, 0.5);
+      }
+    }
+
+    .logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--text);
+    }
+
+    .logo-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-glow);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-pill {
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-pill:hover {
+      color: var(--green);
+      border-color: var(--border);
+      background: var(--green-glow);
+    }
+
+    .nav-pill.active {
+      color: var(--green);
+      border-color: var(--border-bright);
+      background: var(--green-glow);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: 60px 0 48px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 30px;
+      background: var(--green-glow);
+      border: 1px solid var(--border-bright);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    h1 .gradient-text {
+      background: linear-gradient(135deg, #34d399 0%, #6ee7b7 40%, #a7f3d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Upload Card ── */
+    .upload-section {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .upload-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .upload-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(52, 211, 153, 0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ── Drop Zone ── */
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 56px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      background: rgba(52, 211, 153, 0.02);
+    }
+
+    .drop-zone:hover,
+    .drop-zone.drag-over {
+      border-color: var(--green);
+      background: rgba(52, 211, 153, 0.06);
+    }
+
+    .drop-zone.drag-over {
+      transform: scale(1.01);
+    }
+
+    .drop-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.15), rgba(16, 185, 129, 0.1));
+      border: 1px solid var(--border-bright);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 20px;
+    }
+
+    .drop-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .drop-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .drop-sub span {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    #file-input {
+      display: none;
+    }
+
+    /* ── Preview ── */
+    .preview-container {
+      display: none;
+      position: relative;
+    }
+
+    .preview-container.show {
+      display: block;
+    }
+
+    .preview-wrap {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      max-height: 360px;
+      background: var(--surface2);
+    }
+
+    #preview-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 40%);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+
+    .preview-filename {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .btn-change {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.2s;
+    }
+
+    .btn-change:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ── Analyze Button ── */
+    .btn-analyze {
+      width: 100%;
+      margin-top: 20px;
+      padding: 18px;
+      background: linear-gradient(135deg, #059669, #34d399);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: #021a10;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-analyze:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(52, 211, 153, 0.35);
+    }
+
+    .btn-analyze:active {
+      transform: translateY(0);
+    }
+
+    .btn-analyze:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ── Loading ── */
+    .loading {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 0;
+      gap: 20px;
+    }
+
+    .loading.show {
+      display: flex;
+    }
+
+    .spinner-ring {
+      width: 56px;
+      height: 56px;
+      border: 3px solid rgba(52, 211, 153, 0.15);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 260px;
+    }
+
+    .loading-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      opacity: 0.4;
+      transition: opacity 0.3s;
+    }
+
+    .loading-step.active {
+      opacity: 1;
+      color: var(--green);
+    }
+
+    .loading-step.done {
+      opacity: 0.7;
+    }
+
+    .step-icon {
+      font-size: 14px;
+      width: 18px;
+      text-align: center;
+    }
+
+    /* ── Results ── */
+    #results {
+      display: none;
+      margin-top: 32px;
+    }
+
+    #results.show {
+      display: block;
+      animation: fade-up 0.5s ease-out;
+    }
+
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .result-hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 28px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      border: 1px solid;
+    }
+
+    .result-hero.healthy {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(52, 211, 153, 0.04));
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .result-hero.diseased {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(249, 115, 22, 0.04));
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .result-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .result-icon.healthy {
+      background: rgba(34, 197, 94, 0.15);
+    }
+
+    .result-icon.diseased {
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    .result-info {
+      flex: 1;
+    }
+
+    .result-status {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .result-status.healthy {
+      color: #22c55e;
+    }
+
+    .result-status.diseased {
+      color: #f87171;
+    }
+
+    .result-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      text-transform: capitalize;
+    }
+
+    .result-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .result-confidence {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .conf-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+    }
+
+    .conf-val.healthy {
+      color: #22c55e;
+    }
+
+    .conf-val.diseased {
+      color: #f87171;
+    }
+
+    .conf-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Cards Grid ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .card-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /* Severity bar */
+    .severity-bar-wrap {
+      height: 6px;
+      background: var(--surface2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .severity-bar {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 1s ease;
+    }
+
+    /* Treatment */
+    .treatment-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .treatment-card .card-label {
+      margin-bottom: 10px;
+    }
+
+    .treatment-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── Prescription Card ── */
+    .rx-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .rx-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.05), transparent);
+    }
+
+    .rx-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .rx-title-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(16, 185, 129, 0.1));
+      border: 1px solid var(--border-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .rx-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid;
+      background: rgba(52, 211, 153, 0.08);
+      color: var(--green);
+      border-color: var(--border-bright);
+    }
+
+    /* Tabs */
+    .rx-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .rx-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rx-tab {
+      padding: 12px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .rx-tab:hover {
+      color: var(--text);
+    }
+
+    .rx-tab.active {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+
+    /* Tab panels */
+    .rx-panels {
+      padding: 20px 24px;
+    }
+
+    .rx-panel {
+      display: none;
+      animation: fade-up 0.3s ease-out;
+    }
+
+    .rx-panel.active {
+      display: block;
+    }
+
+    /* Immediate action */
+    .rx-alert {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(239, 68, 68, 0.06);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      margin-bottom: 0;
+    }
+
+    .rx-alert-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .rx-alert-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .rx-healthy-box {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 197, 94, 0.06);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    .rx-healthy-box .rx-alert-text {
+      color: var(--text-muted);
+    }
+
+    /* Chemical treatment table */
+    .chem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chem-item {
+      background: var(--surface2);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .chem-field-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+
+    .chem-field-val {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .chem-product {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    /* Organic / Prevention lists */
+    .rx-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rx-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .rx-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    /* Severity note */
+    .sev-note-box {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid;
+      font-size: 14px;
+      line-height: 1.6;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .sev-note-box .note-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .sev-note-box .note-text {
+      color: var(--text);
+    }
+
+    /* Disease pills */
+    .disease-list {
+      margin-bottom: 20px;
+    }
+
+    .disease-list .card-label {
+      margin-bottom: 12px;
+    }
+
+    .disease-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .disease-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .pill-name {
+      color: var(--text);
+      text-transform: capitalize;
+    }
+
+    .pill-prob {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* Top predictions chart */
+    .predictions-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .pred-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pred-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pred-name {
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: capitalize;
+      width: 150px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pred-bar-wrap {
+      flex: 1;
+      height: 5px;
+      background: var(--surface2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .pred-bar {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 1s ease;
+    }
+
+    .pred-prob {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      width: 40px;
+      text-align: right;
+    }
+
+    /* Model footer */
+    .model-info {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface2);
+      flex-wrap: wrap;
+    }
+
+    .model-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .model-tag span {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* ── Features Section ── */
+    .features {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 48px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.15), rgba(16, 185, 129, 0.08));
+      border: 1px solid var(--border-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .feature-title {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    footer strong {
+      color: var(--green);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .nav-pills {
+        display: none;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        gap: 24px;
+      }
+
+      .upload-card {
+        padding: 24px;
+      }
+
+      .result-hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .result-confidence {
+        text-align: center;
+      }
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      font-size: 14px;
+      font-weight: 500;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.error {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: var(--red);
+    }
+
+    .toast.success {
+      border-color: rgba(52, 211, 153, 0.4);
+      color: var(--green);
+    }
+
+    /* Scroll to top btn */
+    .scroll-top {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 100;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .scroll-top:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-mesh"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+      <a class="logo" href="#">
+        <div class="logo-icon">🌿</div>
+        <div>
+          <div class="logo-text">LeafNet</div>
+        </div>
+        <span class="logo-badge">v2.0</span>
+      </a>
+      <nav class="nav-pills">
+        <button class="nav-pill active" onclick="scrollToUpload()">Detect</button>
+        <button class="nav-pill" onclick="scrollToFeatures()">About</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <div class="dot"></div>
+        Plant Pathology
+      </div>
+      <h1>
+        Detect Leaf Diseases<br />
+        <span class="gradient-text">Instantly</span>
+      </h1>
+      <p class="hero-sub">
+        Upload any leaf photo and get instant analysis across 39 diseases and 17 plant species — powered by LeafNetV2
+        with 90.9% accuracy.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-val">113K+</div>
+          <div class="stat-label">Training Images</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">72</div>
+          <div class="stat-label">Plant Classes</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">90.9%</div>
+          <div class="stat-label">Macro F1 Score</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">5.2M</div>
+          <div class="stat-label">Parameters</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Upload Section ── -->
+  <section id="upload-section" style="padding-bottom:80px;">
+    <div class="container">
+      <div class="upload-section">
+        <div class="upload-card" id="upload-card">
+
+          <!-- Drop Zone -->
+          <div id="drop-zone" class="drop-zone" onclick="document.getElementById('file-input').click()">
+            <div class="drop-icon">🍃</div>
+            <div class="drop-title">Drop your leaf image here</div>
+            <div class="drop-sub">or <span>click to browse</span> — JPG, PNG, WEBP supported</div>
+          </div>
+
+          <!-- Preview -->
+          <div id="preview-container" class="preview-container">
+            <div class="preview-wrap">
+              <img id="preview-img" src="" alt="Preview" />
+              <div class="preview-overlay">
+                <span id="preview-filename" class="preview-filename"></span>
+              </div>
+              <button class="btn-change" onclick="resetUpload()">Change →</button>
+            </div>
+          </div>
+
+          <input type="file" id="file-input" accept="image/*" />
+
+          <!-- Analyze Button -->
+          <button id="analyze-btn" class="btn-analyze" disabled onclick="analyze()">
+            <span>🔬</span>
+            <span>Analyze Leaf</span>
+          </button>
+
+          <!-- Loading -->
+          <div id="loading" class="loading">
+            <div class="spinner-ring"></div>
+            <div class="loading-steps">
+              <div class="loading-step active" id="step-1"><span class="step-icon">📤</span> Uploading image...</div>
+              <div class="loading-step" id="step-2"><span class="step-icon">🔍</span> Running inference...</div>
+              <div class="loading-step" id="step-3"><span class="step-icon">🧠</span> Analyzing patterns...</div>
+              <div class="loading-step" id="step-4"><span class="step-icon">✅</span> Generating report...</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Results -->
+        <div id="results">
+
+          <!-- Hero result -->
+          <div id="result-hero" class="result-hero">
+            <div id="result-icon" class="result-icon">🌿</div>
+            <div class="result-info">
+              <div id="result-status" class="result-status"></div>
+              <div id="result-name" class="result-name"></div>
+              <div id="result-desc" class="result-desc"></div>
+            </div>
+            <div class="result-confidence">
+              <div id="conf-val" class="conf-val"></div>
+              <!--<div class="conf-label">Confidence</div>-->
+            </div>
+          </div>
+
+          <!-- Severity + Healthy % -->
+          <div class="cards-grid">
+            <div class="info-card">
+              <div class="card-label">🌡 Disease Severity</div>
+              <div id="sev-val" class="card-value"></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+                <div class="severity-bar-wrap" style="flex:1;">
+                  <div id="sev-bar" class="severity-bar" style="width:0%"></div>
+                </div>
+                <span id="sev-label" style="font-size:12px;font-weight:600;"></span>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="card-label">💚 Healthy Probability</div>
+              <div id="healthy-val" class="card-value"></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+                <div class="severity-bar-wrap" style="flex:1;">
+                  <div id="healthy-bar" class="severity-bar" style="width:0%;background:#22c55e"></div>
+                </div>
+                <span style="font-size:12px;font-weight:600;color:#22c55e">🌿</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Treatment (short) -->
+          <div class="treatment-card" id="treatment-summary-card">
+            <div class="card-label">📋 Summary</div>
+            <div id="treatment-text" class="treatment-text"></div>
+          </div>
+
+          <!-- Detected diseases -->
+          <div id="disease-list-section" class="disease-list" style="display:none;">
+            <div class="card-label">🦠 Detected Conditions</div>
+            <div id="disease-pills" class="disease-pills"></div>
+          </div>
+
+          <!-- ── PRESCRIPTION CARD ── -->
+          <div id="rx-card-section" class="rx-card" style="display:none;">
+            <div class="rx-header">
+              <div class="rx-title">
+                <div class="rx-title-icon">💊</div>
+                Disease Prescription
+              </div>
+              <span class="rx-badge" id="rx-severity-badge">Severity: —</span>
+            </div>
+
+            <!-- Tabs -->
+            <div class="rx-tabs">
+              <button class="rx-tab active" onclick="switchTab('immediate')">🚨 Immediate Action</button>
+              <button class="rx-tab" onclick="switchTab('chemical')">🧪 Chemical Treatment</button>
+              <button class="rx-tab" onclick="switchTab('organic')">🌿 Organic Options</button>
+              <button class="rx-tab" onclick="switchTab('prevention')">🛡 Prevention</button>
+              <button class="rx-tab" onclick="switchTab('sevnote')">⚠️ Severity Note</button>
+            </div>
+
+            <!-- Panels -->
+            <div class="rx-panels">
+              <!-- Immediate Action -->
+              <div class="rx-panel active" id="panel-immediate">
+                <div class="rx-alert">
+                  <div class="rx-alert-icon">🚨</div>
+                  <div class="rx-alert-text" id="rx-immediate"></div>
+                </div>
+              </div>
+
+              <!-- Chemical Treatment -->
+              <div class="rx-panel" id="panel-chemical">
+                <div class="chem-list" id="rx-chem-list"></div>
+              </div>
+
+              <!-- Organic Alternatives -->
+              <div class="rx-panel" id="panel-organic">
+                <ul class="rx-list" id="rx-organic-list"></ul>
+              </div>
+
+              <!-- Prevention -->
+              <div class="rx-panel" id="panel-prevention">
+                <ul class="rx-list" id="rx-prevention-list"></ul>
+              </div>
+
+              <!-- Severity Note -->
+              <div class="rx-panel" id="panel-sevnote">
+                <div class="sev-note-box" id="rx-sev-note-box">
+                  <div class="note-icon">⚠️</div>
+                  <div class="note-text" id="rx-sev-note-text"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Healthy prescription (when healthy) -->
+          <div id="rx-healthy-section" style="display:none;" class="rx-card">
+            <div class="rx-header">
+              <div class="rx-title">
+                <div class="rx-title-icon">✅</div> Plant Health Report
+              </div>
+              <span class="rx-badge" style="color:#22c55e;border-color:rgba(34,197,94,0.4);">HEALTHY</span>
+            </div>
+            <div class="rx-panels">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div>
+                  <div class="card-label" style="margin-bottom:10px;">🌿 Care Routine</div>
+                  <ul class="rx-list" id="rx-healthy-organic"></ul>
+                </div>
+                <div>
+                  <div class="card-label" style="margin-bottom:10px;">🛡 Prevention Tips</div>
+                  <ul class="rx-list" id="rx-healthy-prevention"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top predictions bar chart -->
+          <div class="predictions-card">
+            <div class="card-label">📊 Top Model Predictions</div>
+            <div id="pred-list" class="pred-list"></div>
+          </div>
+
+          <!-- Model info footer -->
+          <div class="model-info">
+            <div class="model-tag">🧠 Model: <span>LeafNetV2</span></div>
+            <div class="model-tag">⚙️ Backbone: <span>EfficientNet-B0 + CBAM</span></div>
+            <div class="model-tag">🎯 Val F1: <span>90.9%</span></div>
+            <div class="model-tag">📐 Threshold: <span>0.50</span></div>
+          </div>
+
+          <!-- Analyze another -->
+          <button class="btn-analyze"
+            style="margin-top:16px;background:var(--surface2);color:var(--green);border:1px solid var(--border-bright);"
+            onclick="resetAll()">
+            ↩ Analyze Another Image
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Features ── -->
+  <section class="features" id="features-section">
+    <div class="container">
+      <h2 class="section-title">Why LeafNet?</h2>
+      <p class="section-sub">State-of-the-art deep learning meets agricultural intelligence</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-title">Real-Time Detection</div>
+          <div class="feature-desc">Get results in under 2 seconds with our optimized EfficientNet-B0 backbone running
+            efficient inference.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔬</div>
+          <div class="feature-title">72 Plant Classes</div>
+          <div class="feature-desc">Trained on 113,000+ images covering 17 plant species and 55 unique disease
+            conditions.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <div class="feature-title">CBAM Attention</div>
+          <div class="feature-desc">Channel & Spatial Attention mechanism focuses the model on discriminative leaf
+            regions for higher accuracy.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <div class="feature-title">Severity Scoring</div>
+          <div class="feature-desc">Beyond detection — get a continuous severity score to gauge how critical the disease
+            condition is.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌡</div>
+          <div class="feature-title">Multi-Label Output</div>
+          <div class="feature-desc">Detect multiple co-occurring diseases in a single image with per-class confidence
+            probabilities.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💊</div>
+          <div class="feature-title">Treatment Advice</div>
+          <div class="feature-desc">Instantly get expert-curated treatment recommendations for each detected disease.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <p>Built with <strong>LeafNetV2</strong> · EfficientNet-B0 + CBAM · Trained on 113K images · <strong>90.9% Macro
+          F1</strong></p>
+      <p style="margin-top:8px;">🌿 Helping farmers detect plant diseases before they spread</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+  <script type="application/json">
+    // ── Tab switcher (global scope — called from onclick attributes)
+    function switchTab(name) {
+      document.querySelectorAll('.rx-tab').forEach((t, i) => {
+        const names = ['immediate', 'chemical', 'organic', 'prevention', 'sevnote'];
+        t.classList.toggle('active', names[i] === name);
+      });
+      document.querySelectorAll('.rx-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${name}`).classList.add('active');
+    }
+
+    // ── State
+    let selectedFile = null;
+
+    // ── DOM refs
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const previewContainer = document.getElementById('preview-container');
+    const previewImg = document.getElementById('preview-img');
+    const previewFilename = document.getElementById('preview-filename');
+    const analyzeBtn = document.getElementById('analyze-btn');
+    const loading = document.getElementById('loading');
+    const results = document.getElementById('results');
+
+    // ── Drag & Drop
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault(); dropZone.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) handleFile(file);
+      else showToast('Please upload an image file', 'error');
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files[0]) handleFile(fileInput.files[0]);
+    });
+
+    function handleFile(file) {
+      selectedFile = file;
+      const reader = new FileReader();
+      reader.onload = e => {
+        previewImg.src = e.target.result;
+        previewFilename.textContent = file.name;
+        dropZone.style.display = 'none';
+        previewContainer.classList.add('show');
+        analyzeBtn.disabled = false;
+        results.classList.remove('show');
+        results.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetUpload() {
+      selectedFile = null;
+      fileInput.value = '';
+      previewImg.src = '';
+      dropZone.style.display = '';
+      previewContainer.classList.remove('show');
+      analyzeBtn.disabled = true;
+      results.classList.remove('show');
+      results.style.display = 'none';
+      loading.classList.remove('show');
+    }
+
+    function resetAll() {
+      resetUpload();
+      window.scrollTo({ top: document.getElementById('upload-section').offsetTop - 80, behavior: 'smooth' });
+    }
+
+    // ── Analyze
+    async function analyze() {
+      if (!selectedFile) return;
+
+      analyzeBtn.disabled = true;
+      loading.classList.add('show');
+      results.classList.remove('show');
+      results.style.display = 'none';
+
+      // Simulate step animations
+      const steps = [1, 2, 3, 4];
+      let i = 0;
+      const stepInterval = setInterval(() => {
+        if (i > 0) {
+          document.getElementById(`step-${steps[i - 1]}`).classList.remove('active');
+          document.getElementById(`step-${steps[i - 1]}`).classList.add('done');
+        }
+        if (i < steps.length) {
+          document.getElementById(`step-${steps[i]}`).classList.add('active');
+          i++;
+        } else {
+          clearInterval(stepInterval);
+        }
+      }, 600);
+
+      try {
+        const formData = new FormData();
+        formData.append('image', selectedFile);
+
+        const resp = await fetch('/predict', { method: 'POST', body: formData });
+        const data = await resp.json();
+
+        clearInterval(stepInterval);
+        loading.classList.remove('show');
+        steps.forEach(s => {
+          document.getElementById(`step-${s}`).classList.remove('active', 'done');
+        });
+        document.getElementById('step-1').classList.add('active');
+
+        if (data.error) { showToast(data.error, 'error'); analyzeBtn.disabled = false; return; }
+
+        renderResults(data);
+
+      } catch (err) {
+        clearInterval(stepInterval);
+        loading.classList.remove('show');
+        showToast('Server error. Make sure Flask is running.', 'error');
+        analyzeBtn.disabled = false;
+      }
+    }
+
+    function renderResults(data) {
+      const isHealthy = data.is_healthy;
+      const cls = isHealthy ? 'healthy' : 'diseased';
+      const primaryName = data.primary_disease;
+      const confidence = isHealthy
+        ? data.healthy_probability
+        : (data.detected_diseases[0]?.probability ?? data.top_predictions[0]?.probability ?? 0);
+
+      // Hero card
+      const hero = document.getElementById('result-hero');
+      hero.className = `result-hero ${cls}`;
+
+      document.getElementById('result-icon').className = `result-icon ${cls}`;
+      document.getElementById('result-icon').textContent = isHealthy ? '✅' : '⚠️';
+
+      document.getElementById('result-status').className = `result-status ${cls}`;
+      document.getElementById('result-status').textContent = isHealthy ? 'HEALTHY LEAF' : 'DISEASE DETECTED';
+
+      document.getElementById('result-name').textContent = formatName(primaryName);
+      document.getElementById('result-desc').textContent = data.description;
+
+      const confEl = document.getElementById('conf-val');
+      confEl.className = `conf-val ${cls}`;
+      confEl.textContent = `${confidence}%`;
+
+      // Severity bar
+      const sevColor = data.severity_color;
+      document.getElementById('sev-val').textContent = `${data.severity_score}%`;
+      document.getElementById('sev-val').style.color = sevColor;
+      document.getElementById('sev-label').textContent = data.severity_label;
+      document.getElementById('sev-label').style.color = sevColor;
+      setTimeout(() => {
+        const bar = document.getElementById('sev-bar');
+        bar.style.width = `${data.severity_score}%`;
+        bar.style.background = sevColor;
+      }, 100);
+
+      // Healthy bar
+      document.getElementById('healthy-val').textContent = `${data.healthy_probability}%`;
+      document.getElementById('healthy-val').style.color = '#22c55e';
+      setTimeout(() => {
+        document.getElementById('healthy-bar').style.width = `${data.healthy_probability}%`;
+      }, 100);
+
+      // Treatment summary
+      document.getElementById('treatment-text').textContent = data.treatment;
+
+      // Disease pills
+      const diseaseSection = document.getElementById('disease-list-section');
+      const pillsContainer = document.getElementById('disease-pills');
+      if (data.detected_diseases && data.detected_diseases.length > 0) {
+        diseaseSection.style.display = 'block';
+        pillsContainer.innerHTML = data.detected_diseases.map(d => `
+        <div class="disease-pill" style="border-color:${d.color}30;">
+          <div class="pill-dot" style="background:${d.color}"></div>
+          <span class="pill-name">${formatName(d.name)}</span>
+          <span class="pill-prob">${d.probability}%</span>
+        </div>
+      `).join('');
+      } else {
+        diseaseSection.style.display = 'none';
+      }
+
+      // ── Prescription Card
+      const rx = data.prescription || {};
+      const rxCardSection = document.getElementById('rx-card-section');
+      const rxHealthySection = document.getElementById('rx-healthy-section');
+
+      if (isHealthy) {
+        rxCardSection.style.display = 'none';
+        rxHealthySection.style.display = 'block';
+        // Populate care / prevention from healthy prescription
+        const organicEl = document.getElementById('rx-healthy-organic');
+        const preventEl = document.getElementById('rx-healthy-prevention');
+        organicEl.innerHTML = (rx.organic_alternatives || ['Continue regular watering and care.', 'Apply balanced fertilizer monthly.']).map(t => `<li>${t}</li>`).join('');
+        preventEl.innerHTML = (rx.prevention_tips || ['Monitor leaves regularly.', 'Maintain proper spacing.']).map(t => `<li>${t}</li>`).join('');
+      } else {
+        rxHealthySection.style.display = 'none';
+        rxCardSection.style.display = 'block';
+
+        // Severity badge
+        const badge = document.getElementById('rx-severity-badge');
+        badge.textContent = `Severity: ${data.severity_label}`;
+        badge.style.color = data.severity_color;
+        badge.style.borderColor = data.severity_color + '55';
+        badge.style.background = data.severity_color + '15';
+
+        // Immediate action
+        document.getElementById('rx-immediate').textContent =
+          rx.immediate_action || 'Remove infected leaves. Apply appropriate treatment immediately.';
+
+        // Chemical treatment
+        const chemList = document.getElementById('rx-chem-list');
+        if (rx.chemical_treatment && rx.chemical_treatment.length > 0) {
+          chemList.innerHTML = rx.chemical_treatment.map(c => `
+          <div class="chem-item">
+            <div>
+              <div class="chem-field-label">Product</div>
+              <div class="chem-product">${c.product}</div>
+            </div>
+            <div>
+              <div class="chem-field-label">Dosage</div>
+              <div class="chem-field-val">${c.dosage}</div>
+            </div>
+            <div>
+              <div class="chem-field-label">Frequency</div>
+              <div class="chem-field-val">${c.frequency}</div>
+            </div>
+          </div>
+        `).join('');
+        } else {
+          chemList.innerHTML = '<p style="color:var(--text-muted);font-size:14px;">No specific chemical treatment data available.</p>';
+        }
+
+        // Organic alternatives
+        const orgList = document.getElementById('rx-organic-list');
+        orgList.innerHTML = (rx.organic_alternatives || ['Neem oil spray as a natural alternative.', 'Consult a local agronomist.']).map(t => `<li>${t}</li>`).join('');
+
+        // Prevention tips
+        const prevList = document.getElementById('rx-prevention-list');
+        prevList.innerHTML = (rx.prevention_tips || ['Improve air circulation.', 'Avoid overhead irrigation.']).map(t => `<li>${t}</li>`).join('');
+
+        // Severity note
+        const noteBox = document.getElementById('rx-sev-note-box');
+        const noteText = document.getElementById('rx-sev-note-text');
+        const sevColor = data.severity_color || '#f97316';
+        noteBox.style.borderColor = sevColor + '44';
+        noteBox.style.background = sevColor + '0d';
+        noteText.textContent = rx.severity_note || `At ${data.severity_label} severity: apply treatment promptly and monitor daily.`;
+
+        // Reset to first tab
+        switchTab('immediate');
+      }
+
+      // Top predictions chart
+      const predList = document.getElementById('pred-list');
+      const maxProb = data.top_predictions[0]?.probability || 1;
+      predList.innerHTML = data.top_predictions.map((p, i) => `
+      <div class="pred-row">
+        <div class="pred-name" title="${formatName(p.name)}">${formatName(p.name)}</div>
+        <div class="pred-bar-wrap">
+          <div class="pred-bar" id="pbar-${i}" style="width:0%;background:${p.color || '#34d399'}"></div>
+        </div>
+        <div class="pred-prob">${p.probability}%</div>
+      </div>
+    `).join('');
+
+      setTimeout(() => {
+        data.top_predictions.forEach((p, i) => {
+          const bar = document.getElementById(`pbar-${i}`);
+          if (bar) bar.style.width = `${(p.probability / maxProb) * 100}%`;
+        });
+      }, 100);
+
+      results.style.display = 'block';
+      setTimeout(() => results.classList.add('show'), 10);
+      analyzeBtn.disabled = false;
+
+      setTimeout(() => {
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 200);
+
+      showToast(isHealthy ? '✅ Leaf is healthy!' : `⚠️ ${formatName(primaryName)} detected`, isHealthy ? 'success' : 'error');
+    }
+
+    function formatName(name) {
+      if (!name) return '';
+      return name.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = `toast ${type} show`;
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function scrollToUpload() {
+      document.getElementById('upload-section').scrollIntoView({ behavior: 'smooth' });
+    }
+    function scrollToFeatures() {
+      document.getElementById('features-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 400);
+    });
+  </script>
+</body>
+
+</html>
