@@ -14,7 +14,7 @@ app = Flask(__name__, static_folder="static", static_url_path="")
 CORS(app)
 
 # ─── Constants ────────────────────────────────────────────────────────────────
-MODEL_PATH = os.path.join(os.path.dirname(__file__), "model3_leafnet_best_v2 (2).pt")
+MODEL_PATH = os.path.join(os.path.dirname(__file__), "model2_leafnet_best_v2 (2).pt")
 IMG_SIZE   = 224
 THRESHOLD  = 0.5
 DEVICE     = torch.device("cuda" if torch.cuda.is_available() else "cpu")
