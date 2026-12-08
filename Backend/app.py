@@ -1,6 +1,7 @@
 import os
 import io
 import json
+import threading
 import torch
 import torch.nn as nn
 import timm
@@ -16,6 +17,10 @@ FRONTEND_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "Frontend"))
 
 app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
 CORS(app)
+
+# Keep CPU inference from oversubscribing small hosting instances.
+torch.set_num_threads(int(os.environ.get("TORCH_NUM_THREADS", "1")))
+prediction_lock = threading.Lock()
 
 
 # ─── Constants ────────────────────────────────────────────────────────────────
@@ -415,6 +420,12 @@ def predict():
     if file.filename == "":
         return jsonify({"error": "Empty filename"}), 400
 
+    # Reserve the other server thread for health checks and lightweight requests.
+    if not prediction_lock.acquire(blocking=False):
+        return jsonify({
+            "error": "Another image is being analyzed. Please try again shortly."
+        }), 503
+
     try:
         tensor = preprocess(file.read())
 
@@ -549,6 +560,8 @@ def predict():
         import traceback
         traceback.print_exc()
         return jsonify({"error": str(e)}), 500
+    finally:
+        prediction_lock.release()
 
 
 @app.route("/health")

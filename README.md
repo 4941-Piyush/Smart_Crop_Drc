@@ -67,11 +67,13 @@ Use these settings:
 | --- | --- |
 | Language | Python 3 |
 | Root Directory | Leave empty (repository root) |
-| Build Command | `pip install -r Backend/requirment.txt` |
-| Start Command | `gunicorn --chdir Backend app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120` |
+| Build Command | `pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -r Backend/requirment.txt` |
+| Start Command | `gunicorn --chdir Backend app:app --bind 0.0.0.0:$PORT --workers 1 --worker-class gthread --threads 2 --timeout 120` |
 | Health Check Path | `/health` |
 
-Render supplies the `PORT` environment variable. Gunicorn serves the application in production, with one worker to limit model memory usage and a 120-second worker timeout to allow for model loading and inference. Gunicorn is installed on Render's Linux runtime; it is skipped during native Windows installation.
+Render supplies the `PORT` environment variable. Gunicorn uses one worker with two threads so health checks can respond during prediction, with a 120-second worker timeout. The application accepts one prediction at a time; overlapping predictions receive HTTP 503 with a retry message. PyTorch defaults to one CPU thread, configurable with `TORCH_NUM_THREADS`. Gunicorn is installed on Render's Linux runtime; it is skipped during native Windows installation.
+
+The build command installs CPU-only PyTorch to avoid unnecessary CUDA packages. If updating an existing service, save both commands in Render and clear the build cache when switching from CUDA packages.
 
 The same service hosts the frontend and API. Once deployment completes, open the service's Render URL to use the application.
 
