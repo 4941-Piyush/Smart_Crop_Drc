@@ -373,6 +373,9 @@ model.load_state_dict(state_dict, strict=False)
 model.to(DEVICE)
 model.eval()
 
+# Release checkpoint tensors after copying weights into the inference model.
+del state_dict, checkpoint
+
 print("[LeafNet] Model loaded ✓")
 
 

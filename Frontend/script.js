@@ -92,12 +92,19 @@ async function analyze() {
     }
   }, 600);
 
+  let predictionReceived = false;
   try {
     const formData = new FormData();
     formData.append('image', selectedFile);
 
     const resp = await fetch('/predict', { method: 'POST', body: formData });
-    const data = await resp.json();
+    const data = await resp.json().catch(() => null);
+    if (!resp.ok) {
+      throw new Error(data?.error || `Prediction request failed (HTTP ${resp.status}). Please try again and check the server logs if it continues.`);
+    }
+    if (!data) {
+      throw new Error('The prediction service returned an invalid response. Please try again.');
+    }
 
     clearInterval(stepInterval);
     loading.classList.remove('show');
@@ -108,12 +115,18 @@ async function analyze() {
 
     if (data.error) { showToast(data.error, 'error'); analyzeBtn.disabled = false; return; }
 
+    predictionReceived = true;
     renderResults(data);
 
   } catch (err) {
     clearInterval(stepInterval);
     loading.classList.remove('show');
-    showToast('Server error. Make sure Flask is running.', 'error');
+    console.error('Leaf analysis failed:', err);
+    showToast(predictionReceived
+      ? 'The prediction completed, but the results could not be displayed. Please refresh the page and try again.'
+      : (err instanceof TypeError
+        ? 'Could not reach the prediction service. It may be restarting; please wait a moment and try again.'
+        : err.message), 'error');
     analyzeBtn.disabled = false;
   }
 }
