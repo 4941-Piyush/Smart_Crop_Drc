@@ -57,6 +57,28 @@ Visit [http://localhost:5001](http://localhost:5001) in your browser. The Flask 
 
 Upload a leaf image to view the predicted disease, confidence scores, severity estimate, and related treatment information.
 
+## Deploy on Render
+
+Push this repository, including the trained model in `Backend/model/`, to GitHub, GitLab, or Bitbucket. In Render, create a **Web Service** and connect the repository.
+
+Use these settings:
+
+| Setting | Value |
+| --- | --- |
+| Language | Python 3 |
+| Root Directory | Leave empty (repository root) |
+| Build Command | `pip install -r Backend/requirment.txt` |
+| Start Command | `gunicorn --chdir Backend app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120` |
+| Health Check Path | `/health` |
+
+Render supplies the `PORT` environment variable. Gunicorn serves the application in production, with one worker to limit model memory usage and a 120-second worker timeout to allow for model loading and inference. Gunicorn is installed on Render's Linux runtime; it is skipped during native Windows installation.
+
+The same service hosts the frontend and API. Once deployment completes, open the service's Render URL to use the application.
+
+PyTorch and model inference can require more memory than a free instance provides. Check deployment logs and memory usage, and select a larger instance if the service runs out of memory. Free services also spin down after inactivity, so the first request after an idle period can take longer.
+
+See the [Render Flask deployment guide](https://render.com/docs/deploy-flask) and [free-service limitations](https://render.com/docs/free) for platform details.
+
 ## API Reference
 
 | Method | Endpoint | Description |

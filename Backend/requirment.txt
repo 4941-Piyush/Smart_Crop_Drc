@@ -1,5 +1,6 @@
 flask
 flask-cors
+gunicorn; sys_platform != "win32"
 torch
 timm
 numpy
